@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sheet1 &amp; Sheet5 問題・解答集（★除去版）</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #1d4ed8;
+      --border: #e5e7eb;
+      --yellow-bg: #fef9c3;
+      --yellow-border: #eab308;
+      --ans-bg: #eff6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(244, 246, 249, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .header-inner { max-width: 900px; margin: 0 auto; }
+    h1 { margin: 0 0 8px; font-size: 17px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.active { background: #111827; color: #fff; border-color: #111827; }
+    main { max-width: 900px; margin: 0 auto; padding: 16px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .card.yellow { background: var(--yellow-bg); border-color: var(--yellow-border); }
+    .meta { font-size: 12px; color: var(--muted); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .badge { background: #e5e7eb; color: #111827; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; }
+    .card.yellow .badge { background: #facc15; }
+    .q { font-weight: 600; font-size: 15px; }
+    .choices { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
+    .ans-wrap { margin-top: 10px; }
+    .ans {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--ans-bg);
+      border-left: 4px solid var(--accent);
+      font-size: 14px;
+    }
+    .note { margin-top: 6px; color: #374151; font-size: 13px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Sheet1 &amp; Sheet5 問題・解答集（★除去・解答表示/非表示切替）</h1>
+      <div class="toolbar">
+        <button type="button" class="primary" onclick="setAllAnswers(false)">全解答を表示</button>
+        <button type="button" onclick="setAllAnswers(true)">全解答を隠す</button>
+        <button type="button" id="yellowBtn" onclick="toggleYellowOnly()">黄色のみ表示</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="tabs">
+      <button type="button" class="active" onclick="switchTab('s1', this)">Sheet1 (39問)</button>
+      <button type="button" onclick="switchTab('s5', this)">Sheet5 (22問)</button>
+    </div>
+    <section id="s1" class="section active">
+      
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">穴埋め</span> #1</div>
+          <div class="q">1. CSA STAR の Level 1 は自己評価（[ ]）、Level 2 は 第三者監査・認証、Level 3 は [ ] であり、2026年時点 でも正式認証としては未リリース扱い。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>CAIQ ／ 継続的モニタリング（Continuous Monitoring）<div class='note'>補足：Level 1 は自己評価（CAIQ）、Level 2 は第三者監査・認証、Level 3 は継続的モニタリングの枠組みです。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">穴埋め</span> #2</div>
+          <div class="q">2. SDLC でハードウェアの能力・規制要件を定めるのは [ ] フェーズ、具体的な配置や冗長化へ落とし込むのは [ ] フェーズ。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>定義（要件定義） ／ 設計<div class='note'>補足：能力・法規制などの前提要件は定義フェーズ、AZ配置や冗長化構成は設計フェーズで具体化します。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">穴埋め</span> #3</div>
+          <div class="q">3. 不正ソフトのインストール・実行を原則ブロックする NIST SP 800系の代表ガイドは SP [ ]（ホワイトリス ティング／許可リスト）。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>167<div class='note'>補足：未承認バイナリの実行・導入を抑止する文脈ではアプリケーション許可リスト（Allowlisting）と、構成管理・最小権限を組み合わせて考えます。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card yellow" data-yellow="1">
+          <div class="meta"><span class="badge">要復習(黄)</span> #4</div>
+          <div class="q">4. OWASP やサプライチェーン対策で、パッケージの改ざ んや依存関係リスクを抑える基本は署名・ハッシュ検証と [ ] リポジトリの利用。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>信頼できる（または 承認済み・プライベート）<div class='note'>補足：ハッシュ・署名検証とあわせて、出所が担保されたリポジトリや依存関係管理を徹底します。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">穴埋め</span> #5</div>
+          <div class="q">5. 氏名・住所の暗号化では、機密性と [ ]・インデッ クス・照合要件のトレードオフを評価し、トークン化やア クセス制御も検討する。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>検索（または 照合・性能）<div class='note'>補足：暗号化すると検索・インデックス・結合が制約されるため、要件に応じて決定論的暗号化、トークン化、アクセス制御などを検討します。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card yellow" data-yellow="1">
+          <div class="meta"><span class="badge">要復習(黄)</span> #6</div>
+          <div class="q">6. 電子証明書の失効（Revocation）が必要になる代表例 は秘密鍵の漏洩や役割・所属変更であり、一時的な保留は [ ]（Hold）と区別する。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>一時停止（Certificate Hold）<div class='note'>補足：秘密鍵漏洩や役割・所属変更など信頼が崩れる事象は失効（Revocation）、一時的な保留は Hold と切り分けます。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">穴埋め</span> #7</div>
+          <div class="q">7. CRO が体制未整備の環境で最初に行うべきは個別設定 の変更ではなく、方針・リスク許容度・基準などの [ ] 整備。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>フレームワーク（または 体制・ガバナンス）<div class='note'>補足：現場設定や個別ツールより先に、方針・リスク許容度・評価基準・責任分界を整えます。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card yellow" data-yellow="1">
+          <div class="meta"><span class="badge">要復習(黄)</span> #8</div>
+          <div class="q">8. クラウド契約の初期検討では、SLA や価格より先に [ ] と法規制・データ所在地を確認し、終了時の返却・ 消去条項へつなげる。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>データ分類（または 機密性・データ種別）<div class='note'>補足：SLAや価格の前に「何を預けるか・どの法規制が適用されるか」を確定し、終了時の返却・消去条項へつなげます。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">穴埋め</span> #9</div>
+          <div class="q">9. リリース後に脆弱性が見つかった際、調査・封じ込めは [ ] 対応、修正の本番反映は [ ] 管理（およびリリ ース／デプロイ統制）を通す。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>インシデント ／ 変更<div class='note'>補足：初動調査・封じ込めはインシデント対応、本番反映の統制は変更管理（およびリリース／デプロイ管理）で扱います。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card yellow" data-yellow="1">
+          <div class="meta"><span class="badge">要復習(黄)</span> #10</div>
+          <div class="q">10. SSO で IdP 側を無効化しても SP のセッションが残る ことがあるため、[ ] トークン化や失効連携・再検証を 組み合わせる。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>短命（または 短期）<div class='note'>補足：IdP無効化後もSP側セッションやトークンが残る前提で、短いTTL、リフレッシュトークン失効、再検証を組み合わせます。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">穴埋め</span> #11</div>
+          <div class="q">11. クラウドのデータライフサイクルで、保管・利用後 に完全消去や返却を担保するのは [ ] 戦略であり、 契約終了時のベンダーロックイン対策にもなる。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>11. 出口（Exit / 終了）<div class='note'>契約終了時のデータ返却・完全消去・移行手順を事前合意し、 ロックインや残留リスクを抑える。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card yellow" data-yellow="1">
+          <div class="meta"><span class="badge">要復習(黄)</span> #12</div>
+          <div class="q">12. 責任共有モデルにおいて、IaaS では OS や [ ] のパッチ適用・構成管理は顧客側の責任となる。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>ミドルウェア（またはランタイム・アプリ）<div class='note'>IaaSでは物理基盤・ハイパーバイザーはCSP側、OS・ミドルウェア・アプリ・データや設定は顧客側が担う。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card yellow" data-yellow="1">
+          <div class="meta"><span class="badge">要復習(黄)</span> #13</div>
+          <div class="q">13. コンテナセキュリティの NIST ガイドは SP [ ] であり、イメージ署名や最小権限の実行を重視する。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>190<div class='note'>コンテナのセキュリティ指針はSP 800-190が代表的。 イメージ検証・ランタイム保護・最小権限が論点。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card yellow" data-yellow="1">
+          <div class="meta"><span class="badge">要復習(黄)</span> #14</div>
+          <div class="q">14. クラウド監査で証跡の改ざん防止や追跡性を高める には、中央集約ログと [ ]（WORM等）が有効。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>14. 不変性（イミュータビリティ／改ざん防止）<div class='note'>侵害時にログ消去や改ざんを防ぐため、追記専用や保管 期間ロック（WORM等）と中央集約を組み合わせる。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">穴埋め</span> #15</div>
+          <div class="q">15. マルチテナント環境で他テナントへの越境を防ぐ根 幹は [ ]（論理的・物理的分離）の徹底である。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>15. 分離（アイソレーション／テナント分離）<div class='note'>マルチテナントでは計算・記憶・ネットワーク・鍵の 各層で他テナントと混ざらない分離設計が前提。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">穴埋め</span> #16</div>
+          <div class="q">16. クラウドの鍵管理で、顧客が鍵の生成・保管・破棄 を主導する方式は [ ]（BYOK / HYOK等）と呼ぶ。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>16. BYOK / HYOK（顧客管理鍵・外部鍵管理）<div class='note'>鍵の生成・保管・破棄の主導権をどこまで顧客が持つかで 責任分界や可用性・運用負荷が変わる。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">穴埋め</span> #17</div>
+          <div class="q">17. DLP の導入初期に誤検知を抑えつつ機密流出を捉 えるには、まず [ ] とラベリングを整備する。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>17. データ分類（またはポリシー・基準）<div class='note'>分類やラベリングが曖昧なままDLPを有効化すると、 誤検知の嵐か見逃しのどちらかに偏りやすい。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">穴埋め</span> #18</div>
+          <div class="q">18. BCDR における RTO は許容される [ ]、RPO は 許容されるデータ損失量の指標として使い分ける。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>18. ダウンタイム（復旧時間）<div class='note'>RTOは「どこまで止められるか（時間）」、RPOは 「どこまで戻せるか（データ時点・量）」を表す。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card yellow" data-yellow="1">
+          <div class="meta"><span class="badge">要復習(黄)</span> #19</div>
+          <div class="q">19. API 認可で最小権限と短命化を図る仕組みとして、 [ ] ベースのトークンやスコープ制御が用いられる。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>19. スコープ（またはクレーム・短命トークン）<div class='note'>必要最小限の権限範囲（スコープ）と短い有効期限を 組み合わせ、漏洩時の被害半径を縮める。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card yellow" data-yellow="1">
+          <div class="meta"><span class="badge">要復習(黄)</span> #20</div>
+          <div class="q">20. クラウド移行時の規制対応で、国境を越える移転 制限に関わる概念は [ ] や越境移転メカニズム。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>20. データ主権（越境データ保護・SCC等の枠組み）<div class='note'>保管場所だけでなく、法執行アクセスや移転先の 法制度・契約メカニズムまで含めて評価する。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">穴埋め</span> #21</div>
+          <div class="q">1. [法律・リスク・コンプライアンス] 越境データ移転で標準契約条項(SCC等)とあわせて評価 すべき主眼はどれか？</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>C</div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #22</div>
+          <div class="q">1. [法律・リスク・コンプライアンス] 越境データ移転で標準契約条項(SCC等)とあわせて評価 すべき主眼はどれか？</div>
+          <ul class='choices'><li>A.移転先リージョンのBCR取得有無のみ</li><li>B.DPAへのサブプロセッサ一覧記載のみ</li><li>C.受入国の法執行アクセスと実効性評価</li><li>D.暗号化アルゴリズムの鍵長のみ</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>C</div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #23</div>
+          <div class="q">2. [法律・リスク・コンプライアンス] クラウド契約終了時に顧客データ削除の確実性を高める 手段として最も適切なのはどれか？</div>
+          <ul class='choices'><li>A.請求停止と管理コンソール無効化</li><li>B.DNS委任解除による外部遮断</li><li>C.保持期間満了を待つ自動上書きのみ</li><li>D.暗号鍵破棄と消去証明書の取得</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>D</div>
+          </div>
+        </article>
+        
+
+        <article class="card yellow" data-yellow="1">
+          <div class="meta"><span class="badge">要復習(黄)</span> #24</div>
+          <div class="q">3. [法律・リスク・コンプライアンス] 監査証跡の法廷許容性・完全性を保つうえで最優先となる 要素はどれか？</div>
+          <ul class='choices'><li>A.SIEMへのリアルタイム転送設定</li><li>B.改ざん防止と信頼できる時刻同期</li><li>C.JSON形式での標準化と圧縮保存</li><li>D.アクセス元IPの匿名化マスキング</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>B</div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #25</div>
+          <div class="q">4. [法律・リスク・コンプライアンス] 規制要件が重複する地域へ展開する際、最初に取るべき アプローチはどれか？</div>
+          <ul class='choices'><li>A.最も厳しい要件を基準に統制設計する</li><li>B.各法域の平均値をとり折衷案を作る</li><li>C.主幹法域のみ準拠し他は免責条項化</li><li>D.監査証跡の要件を統合して簡略化</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>A</div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #26</div>
+          <div class="q">5. [プラットフォーム・インフラ] ハイパーバイザー層の脆弱性リスクを抑える基本策として 最も適切なのはどれか？</div>
+          <ul class='choices'><li>A.ゲストOS側のEDR導入による代替</li><li>B.ライブマイグレーション機能の常時停止</li><li>C.最小化とパッチ管理・分離設計</li><li>D.ハイパーバイザー管理網のVLAN分離のみ</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>C</div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #27</div>
+          <div class="q">6. [プラットフォーム・インフラ] マルチテナント仮想化でサイドチャネル攻撃の影響を 低減する観点はどれか？</div>
+          <ul class='choices'><li>A.全VMのディスク暗号化キー分離</li><li>B.ハイパーバイザーの定期再起動運用</li><li>C.外部NATゲートウェイ経由への集約</li><li>D.物理/論理分離とリソース競合抑制</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>D</div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #28</div>
+          <div class="q">7. [プラットフォーム・インフラ] 仮想ネットワークのマイクロセグメンテーションが主に 狙う効果はどれか？</div>
+          <ul class='choices'><li>A.DDoS攻撃の帯域吸収キャパシティ増</li><li>B.侵害後の横展開(ラテラル移動)抑制</li><li>C.TLS終端処理のオフロード高速化</li><li>D.VPCピアリング経路数の削減</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>B</div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #29</div>
+          <div class="q">8. [プラットフォーム・インフラ] 物理データセンターの入退室管理で「共連れ」対策として 有効なのはどれか？</div>
+          <ul class='choices'><li>A.マントラップやアンチパスバック導入</li><li>B.生体認証とICカードの併用運用</li><li>C.入退室ログの週次レビューと突合</li><li>D.警備員巡回と死角カメラの増設</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>A</div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #30</div>
+          <div class="q">9. [クラウドデータ] 検索要件を残したまま列単位の秘匿化を図る際、最も注意 すべきリスクはどれか？</div>
+          <ul class='choices'><li>A.復号レイテンシ増大によるタイムアウト</li><li>B.インデックス肥大化による容量逼迫</li><li>C.頻度分析や相関による推測・再識別</li><li>D.バックアップ世代管理の整合性崩れ</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>C</div>
+          </div>
+        </article>
+        
+
+        <article class="card yellow" data-yellow="1">
+          <div class="meta"><span class="badge">要復習(黄)</span> #31</div>
+          <div class="q">10. [クラウドデータ] 鍵の階層管理(KEK/DEK)において、DEKを漏洩耐性高く 保護する基本はどれか？</div>
+          <ul class='choices'><li>A.HSM内での定期的な鍵ローテーション</li><li>B.KEKによるエンベロープ暗号化</li><li>C.デュアルコントロールによる分割保管</li><li>D.KMS監査ログの別リージョン複製</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>B</div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #32</div>
+          <div class="q">1. [US-EU越境移転 / GDPR・HIPAA] EUの医療機関が米国の分析基盤へ患者データを移転し、 二次利用する。SCC締結済みだが、法務・SecOpsが最優 先で精査すべき論点として最も妥当なものはどれか。</div>
+          <ul class='choices'><li>A.TIAにおける米国の監視法制と暗号鍵の保管・制御境界</li><li>B.HIPAAに基づくBAAの締結有無と米国側での匿名化</li><li>C.DPF自己認証の有効性とEU域内データ居住の契約明記</li><li>D.DPIAの省略可否と転送先リージョンのISO 27001取得</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>D</div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #33</div>
+          <div class="q">2. [越境委託・再委託 / 責任分界] 米国のBAがEUのSaaSへPHIを含むログを委託する構成 で、EU側サブプロセッサが侵害を受けた。CCSPの観点 で最も整合的な評価はどれか。 記録要件を整理する</div>
+          <ul class='choices'><li>A.EU域内処理のためHIPAAは適用外となり通知義務は消滅</li><li>B.SCCのフローダウン義務のみでBAの侵害通知責任は免除</li><li>C.双方の契約連鎖と実効的統制を確認し、二重の通知・</li><li>D.仮名化済みであればGDPR第5章の移転制限は全面適用外</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>C</div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #34</div>
+          <div class="q">3. [暗号化と法執行アクセス / 越境ガバナンス] 米欧間で機密データを越境共有する際、技術的補完措置 の設計として最も慎重に検討すべきものはどれか。 運用手順の法的整合性</div>
+          <ul class='choices'><li>A.転送中TLS1.3の適用のみで保管時鍵管理はCSPへ委任</li><li>B.移転元が鍵管理権を保持する構成と、アクセスログ・</li><li>C.BYOK採用により法執行機関の開示要求を契約上無効化</li><li>D.EU域外バックアップを停止し、DRサイトを廃止する</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>B<div class='note'>12/21,0:03 NIST 145</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #35</div>
+          <div class="q">1. [目的と手段の決定] GDPR等で、個人データの処理目的と手段を決定する主体 は（ ）である。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>データコントローラー（正解）</div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #36</div>
+          <div class="q">2. [日常的な保管・保守] オーナーの指示に基づき、バックアップやアクセス制御、 パッチ適用など日々の管理を担うのは（ ）。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>データカストディアン（正解）</div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #37</div>
+          <div class="q">3. [分類と責任の最終帰属] データの価値評価や分類基準、利用可否の最終判断に 責任を持つ立場は（ ）である。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>データオーナー（正解）</div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #38</div>
+          <div class="q">4. [品質・メタデータ・辞書] データ定義の統一、品質維持、カタログ整備など実務 ガバナンスを担う役割は（ ）。</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>データスチュワード（正解）</div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #39</div>
+          <div class="q">5. [委託先の処理主体] コントローラーの代理として、指示の範囲内でデータ 処理を実行する外部委託先等は（ ）。 データサブジェクト データコントローラー データプロセッサー データオーナー データカストディアン データスチュワード</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>データプロセッサー（正解）</div>
+          </div>
+        </article>
+        
+    </section>
+    <section id="s5" class="section">
+      
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #1</div>
+          <div class="q">ある基幹システムは「停止は4時間まで許容、データ損失は15分まで許容」とされる。DR設計の指標として正しい組み合わせはどれか。</div>
+          <ul class='choices'><li>RSLを4時間、RTOを15分に設定する</li><li>RPOを4時間、RTOを15分に設定する</li><li>MTDを15分、RPOを4時間に設定する</li><li>RTOを4時間、RPOを15分に設定する</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>RTOを4時間、RPOを15分に設定する<div class='note'>正解はRTOを4時間、RPOを15分に設定するです。 RTOは復旧までの目標時間、RPOは許容できるデータ損失を時間で表したものです。 RSLは復旧時に必要なサービス水準を指します。 RTOはRecovery Time Objective、復旧時間目標です。 RPOはRecovery Point Objective、復旧時点目標です。 MTDはMaximum Tolerable Downtime、最大許容停止時間です。 RTOは「復旧の速さ」で、止まってから何時間以内に直すかです。 RPOは「データの新しさ」で、何分前の状態まで戻れればよいかです。 MTDは「耐えられる限界」で、これ以上止まると事業が立ち行かなくなる時間です。 RTO &lt; MTD（RTOはMTDより小さい）です。 事業が耐えられる限界（MTD）を超える前に、 復旧を終える必要があるからです。たとえばMTDが6時間なら、RTOは4時間のように短く設定します。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #2</div>
+          <div class="q">一般の加盟店が、オーソリゼーション（承認）完了後は暗号化しても保存してはならないものはどれか。</div>
+          <ul class='choices'><li>カード裏面などのセキュリティコード</li><li>読み取り不能化したカード会員番号</li><li>アクセスを制限したカード会員名</li><li>アクセスを制限したカード有効期限</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>カード裏面などのセキュリティコード<div class='note'>保存できる：カード番号（PAN、読み取り不能化が必須）、会員名、有効期限、サービスコード 承認後は保存できない：セキュリティコード、PIN、磁気ストライプ・ICの全データ（暗号化しても不可） 覚え方：「PANは守れば保存OK、SADは承認後NG」</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #3</div>
+          <div class="q">米国の病院が、暗号化した電子保護対象保健情報（ePHI）をクラウドに保管する。鍵は病院だけが保持する。利用開始前に必須となる対応はどれか。</div>
+          <ul class='choices'><li>事業者から第三者監査報告書（SOC2）を受領する</li><li>事業者と秘密保持契約（NDA）を締結する</li><li>事業者と業務提携契約（BAA）を締結する</li><li>事業者とサービス水準合意（SLA）を締結する</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>事業者と業務提携契約（BAA）を締結する<div class='note'>ePHIを保管・処理するクラウド事業者は業務提携者（Business Associate）に当たり、 BAAが必要です。暗号化され、事業者が鍵を持たない場合でも同じです。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #4</div>
+          <div class="q">ePHIを保存したノートPCが紛失した。侵害通知が不要となり得る条件として最も適切なものはどれか。</div>
+          <ul class='choices'><li>バックアップが保管され、データが全て復元できること</li><li>情報の件数が少なく、対象者が500人に満たないこと</li><li>基準に沿う暗号化がされ、鍵が漏えいしていないこと</li><li>端末にパスワードが設定され、所有者が特定できること</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>基準に沿う暗号化がされ、鍵が漏えいしていないこと<div class='note'>HHSの基準に沿って暗号化され、鍵が侵害されていなければ、「保護されていないPHI」に当たらず、侵害通知の義務は生じません。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card yellow" data-yellow="1">
+          <div class="meta"><span class="badge">要復習(黄)</span> #5</div>
+          <div class="q">医療データを研究に利用するため非識別化したい。HIPAAのSafe Harbor方式として正しいものはどれか。</div>
+          <ul class='choices'><li>研究者の閲覧権限を、全て読み取りにする</li><li>患者の氏名や住所を、全て暗号化する</li><li>氏名と社会保障番号を、全て取り除く</li><li>規定の18種類の識別子を、全て取り除く</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>規定の18種類の識別子を、全て取り除く<div class='note'>正解は規定の18種類の識別子を、全て取り除くです。HIPAAの非識別化には、 18種類の識別子を取り除くSafe Harbor方式と、 専門家が判定するExpert Determination方式があります。Safe 再識別できると知っていないことも条件です。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card yellow" data-yellow="1">
+          <div class="meta"><span class="badge">要復習(黄)</span> #6</div>
+          <div class="q">多国籍企業が、EU子会社から米国親会社などグループ内で継続的に個人データを移転する。共通の社内ルールに基づく仕組みとして最も適切なものはどれか。</div>
+          <ul class='choices'><li>監督機関の承認を得た拘束的企業準則（BCR）</li><li>グループ全社で合意したサービス水準合意（SLA）</li><li>第三者監査人の評価で取得したSOC 2報告書</li><li>第三者機関の審査で取得したISO/IEC 27001認証</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>監督機関の承認を得た拘束的企業準則（BCR）<div class='note'>BCR（拘束的企業準則）は、企業グループ内の継続的な移転に 向いた仕組みで、監督機関の承認が必要です。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card yellow" data-yellow="1">
+          <div class="meta"><span class="badge">要復習(黄)</span> #7</div>
+          <div class="q">EUの企業が、DPFの認証を受けていない米国のクラウド事業者へ個人データを移転する。一般的な対応として最も適切なものはどれか。</div>
+          <ul class='choices'><li>米EUのDPFを根拠にする</li><li>プライバシーシールドを根拠にする</li><li>標準契約条項（SCC）を締結する</li><li>秘密保持契約（NDA）を締結する</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>標準契約条項（SCC）を締結する<div class='note'>DPFは認証を受けた企業が対象です。未認証の事業者には、 一般にSCCを使い、移転影響評価も行います。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #8</div>
+          <div class="q">現在、EUから米国への個人データ移転の根拠として使えないものはどれか。</div>
+          <ul class='choices'><li>監督機関が承認した拘束的企業準則</li><li>欧州委員会の標準契約条項</li><li>EU-USプライバシーシールド</li><li>EU-USデータプライバシーフレームワーク</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>EU-USプライバシーシールド</div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #9</div>
+          <div class="q">3-2-1ルールに従うとき、本番データとは別に必要なバックアップの最小数はどれか。</div>
+          <ul class='choices'><li>3つ</li><li>2つ</li><li>4つ</li><li>1つ</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>2つ<div class='note'>データは合計3つ（本番1＋バックアップ2）、 2種類の媒体や保存先、うち1つは離れた場所、という考え方 3：データは合計3つ持つ（本番1＋バックアップ2） 2：2種類の異なる媒体や保存先に分ける 1：そのうち1つは離れた場所に置く</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card yellow" data-yellow="1">
+          <div class="meta"><span class="badge">要復習(黄)</span> #10</div>
+          <div class="q">処理を委託されたクラウド事業者が、顧客の個人データを指示なく自社の広告分析に利用した。GDPR上の立場として最も適切なものはどれか。</div>
+          <ul class='choices'><li>匿名化前の利用は役割の判定対象外となる</li><li>その利用については管理者とみなされる</li><li>委託契約があるため処理者のままとなる</li><li>保管を担うためカストディアンのままとなる</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>その利用については管理者とみなされる<div class='note'>委託された目的を超え、自ら目的を決めて利用した処理に ついては、GDPR上、事業者が管理者とみなされます（第28条）</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #11</div>
+          <div class="q">元の値を別の代替値に置き換え、対応表で戻せる技術はどれ？A.ハッシュ化B.マスキングC.匿名化</div>
+          <ul class='choices'><li>D.トークン化</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>D.トークン化<div class='note'>見分ける鍵は「元に戻す必要があるか」 ハッシュ化：一方向の変換で、元に戻せません。主に改ざん検知やパスワード保管に使います。 トークン化：代替値に置き換え、対応表で元に戻せます。PCI DSSの対象範囲の縮小によく使います。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #12</div>
+          <div class="q">クラウドの管理用アクセスキーが公開リポジトリに掲載され、不審な操作が始まっています。最初に行うべきことはどれですか。</div>
+          <ul class='choices'><li>A.該当キーと派生したセッションを無効化する</li><li>B.操作ログを分析して、影響範囲を特定する</li><li>C.リポジトリから該当キーと変更履歴を削除する</li><li>D.組織内の全アクセスキーを順次更新する</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>A.該当キーと派生したセッションを無効化する<div class='note'>被害が進行中なので、分析より先に封じ込めます。 履歴から消しても、漏れたキーは使えるままです。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #13</div>
+          <div class="q">基幹システムのクラウド移行にあたり、DR構成を決めます。最初に行うべきことはどれですか。</div>
+          <ul class='choices'><li>A.事業者のSLAと稼働実績を比較する</li><li>B.複数リージョン構成の費用を見積もる</li><li>C.現行のバックアップ手順を移行先で検証する</li><li>D.事業影響分析で許容できる停止と損失を決める</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>D.事業影響分析で許容できる停止と損失を決める<div class='note'>BIAでRTOやRPOを決めてから、構成や費用を考えます</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card yellow" data-yellow="1">
+          <div class="meta"><span class="badge">要復習(黄)</span> #14</div>
+          <div class="q">GDPRの処理者であるクラウド事業者が、再委託先を追加しようとしています。必要なことはどれですか。</div>
+          <ul class='choices'><li>A.追加した後に、次の監査報告で管理者に知らせる</li><li>B.管理者の事前の書面による承認を得て、同等の義務を課す</li><li>C.再委託先がISO 27001認証を持つことを確認して追加する</li><li>D.データ主体全員から、追加への同意を個別に得る</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>B.管理者の事前の書面による承認を得て、同等の義務を課す<div class='note'>GDPR第28条では、処理者が再委託先を使うには、 管理者の事前の書面による承認が必要です。承認が包括的な場合も、 処理者は変更を事前に知らせ、管理者が異議を述べられるようにします。 再委託先にも、同等のデータ保護義務を課します。 C のISO 管理者の承認の代わりにはなりません。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card yellow" data-yellow="1">
+          <div class="meta"><span class="badge">要復習(黄)</span> #15</div>
+          <div class="q">CI/CDパイプラインで、ビルド後のコンテナイメージが配備前に差し替えられる脅威がある。最も有効な対策はどれか。</div>
+          <ul class='choices'><li>コードの変更を別の開発者が確認し、承認を必須にする</li><li>ソースコードをコミット時に解析し、合格を必須にする</li><li>検証環境を動的に診断し、本番反映前の合格を必須にする</li><li>成果物にビルド時に署名し、配備時に検証を必須にする</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>成果物にビルド時に署名し、配備時に検証を必須にする<div class='note'>ビルドから配備までの改ざんは、成果物に署名し、 配備時に検証することで防止・検知できます。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #16</div>
+          <div class="q">1.[責任共有とCUEC]SaaS移行後、CSP側の統制は監査済みだが顧客側の設定不備が残っている。最優先の対応は？A.CUECの充足状況を再評価するB.SLAのクレジット条項を再交渉するC.SOC 3レポートを年次証跡に充てるD.契約上のデータオーナーをCSPへ移す</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>（解答欄なし）<div class='note'>CUEC（利用者に求められるコントロール）は顧客側の義務だ。 ここが抜けたままだと、CSPがどれだけ準拠していても全体の統制が成立しない。</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #17</div>
+          <div class="q">2.[データ消去とマルチテナント]共有ストレージ上の不要なテナント領域を廃止する際、最も整合する措置は？A.暗号シュレッディングを実行するB.物理破壊の完了証明書を取得するC.論理削除後に上書き完了を待つD.公開アーカイブへ退避して凍結する</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>（解答欄なし）</div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #18</div>
+          <div class="q">3.[eディスカバリと保全]訴訟リスクが浮上した際、クラウド上の関連データを守るために最初に確定すべき事項は？A.法的保留と管轄権の整理B.ハッシュ照合を省いた一括抽出C.保持期限を待った段階的パージD.分析用クローンでの加工・集約</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>（解答欄なし）<div class='note'>eディスカバリの起点は特定（Identification）と保全（Preservation）。 まず法的保留（Legal Hold）と管轄権の整理を 確定させ、削除・上書きを止めるのが最優先だ</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #19</div>
+          <div class="q">1.[クラウドブローカー]複数SaaSを動的に組み替えて最適化する仲介形態の整理として最も妥当なものは？A.サービスアービトラージB.サービスアグリゲーションC.インターメディエーションD.クラウドリセラー</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>（解答欄なし）<div class='note'>サービスアグリゲーション（集約）：固定のサービスを組み合わせて提供 サービスアービトラージ（裁定）：より顧客にとって有利なサービスを組み合わせて提供（可変） インターメディエーション（仲介）：単一のサービスを機能強化して提供</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #20</div>
+          <div class="q">2.[越境と通知義務]クラウド上の個人データが保存され得る国や地域の通知義務を重視する規格・視点はどれか？</div>
+          <ul class='choices'><li>A.ISO/IEC 20018</li><li>B.ISO/IEC 15408</li><li>C.NIST SP 800-88</li><li>D.SSAE 18 Type 1</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>（解答欄なし）<div class='note'>個人データが保存され得る国・地域の通知義務を 扱うのは ISO/IEC 20018。 1</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #21</div>
+          <div class="q">1.[データセンターTierと設計]計画メンテナンスを無停止で実施でき、N+1冗長性を備えるデータセンターを評価する際、最も整合する区分は？A.Tier 3（コンカレントメンテナンス対応）B.Tier 4（完全フォールトトレラント）C.Tier 2（一部コンポーネント冗長化）D.Tier 1（基本設備のみ・単一経路）</div>
+          
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>（解答欄なし）<div class='note'>「計画メンテナンスを無停止」「N+1冗長性」は Tier 3（コンカレントメンテナンス対応） Tier 4（B）</div></div>
+          </div>
+        </article>
+        
+
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #22</div>
+          <div class="q">1.[アプリセキュリティテスト]稼働中のWebアプリケーションに対してブラックボックス形式で脆弱性を検証し、必要に応じて認証情報を組み合わせて外部から挙動を評価する手法はどれか？</div>
+          <ul class='choices'><li>A.SAST（静的アプリケーションセキュリティテスト）</li><li>B.DAST（動的アプリケーションセキュリティテスト）</li><li>C.IAST（インタラクティブアプリケーションセキュリティテスト）</li><li>D.RASP（ランタイムアプリケーション自己防御）</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>解答：</strong>（解答欄なし）<div class='note'>IAST（C）はアプリ内部に組み込んだセンサーで 検知する手法（SAST＋DASTのハイブリッド）、 SAST（A）はソースコードの静的解析（ホワイトボックス）</div></div>
+          </div>
+        </article>
+        
+    </section>
+  </main>
+  <script>
+    let yellowOnly = false;
+    function toggleOne(btn) {
+      const ans = btn.nextElementSibling;
+      const isHidden = ans.classList.toggle("hidden");
+      btn.textContent = isHidden ? "解答を表示" : "解答を隠す";
+    }
+    function setAllAnswers(hide) {
+      document.querySelectorAll(".ans").forEach(el => el.classList.toggle("hidden", hide));
+      document.querySelectorAll(".toggle-btn").forEach(btn => {
+        btn.textContent = hide ? "解答を表示" : "解答を隠す";
+      });
+    }
+    function toggleYellowOnly() {
+      yellowOnly = !yellowOnly;
+      document.getElementById("yellowBtn").classList.toggle("active", yellowOnly);
+      document.querySelectorAll(".card").forEach(card => {
+        const isY = card.dataset.yellow === "1";
+        card.classList.toggle("hidden", yellowOnly && !isY);
+      });
+    }
+    function switchTab(id, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+  </script>
+</body>
+</html>
