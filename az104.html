@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AZ-104 シート1 問題・解答集</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #1d4ed8;
+      --border: #e5e7eb;
+      --yellow-bg: #fef9c3;
+      --yellow-border: #eab308;
+      --ans-bg: #eff6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(244, 246, 249, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .header-inner { max-width: 900px; margin: 0 auto; }
+    h1 { margin: 0 0 8px; font-size: 17px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.active { background: #111827; color: #fff; border-color: #111827; }
+    main { max-width: 900px; margin: 0 auto; padding: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .card.yellow { background: var(--yellow-bg); border-color: var(--yellow-border); }
+    .meta { font-size: 12px; color: var(--muted); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .badge { background: #e5e7eb; color: #111827; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; }
+    .card.yellow .badge { background: #facc15; }
+    .q { font-weight: 600; font-size: 15px; }
+    .choices { list-style: none; margin: 10px 0 0; padding-left: 4px; font-size: 14px; }
+    .choices li { margin-bottom: 4px; padding: 2px 0; }
+    .opt-label { font-weight: 700; color: var(--accent); margin-right: 4px; display: inline-block; min-width: 1.4em; }
+    .ans-wrap { margin-top: 10px; }
+    .ans {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--ans-bg);
+      border-left: 4px solid var(--accent);
+      font-size: 14px;
+    }
+    .note {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #bfdbfe;
+      color: #374151;
+      font-size: 13px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>AZ-104 シート1 問題・解答集（全105問）</h1>
+      <div class="toolbar">
+        <button type="button" class="primary" onclick="setAllAnswers(false)">全解答を表示</button>
+        <button type="button" onclick="setAllAnswers(true)">全解答を隠す</button>
+        <button type="button" id="yellowBtn" onclick="toggleYellowOnly()">黄色のみ表示</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="section active">
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #1</div>
+          <div class="q">1. VNet1 という名前の仮想ネットワークを含むAzure サブスクリプションがある。<br>暗号化された接続を使用して、オンプレミス リソースへの VNet1 接続を有効にする予定です。<br>VNet1 に対して何を構成する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> プライベート エンドポイント接続</li><li><span class='opt-label'>B.</span> パブリック IP アドレス</li><li><span class='opt-label'>C.</span> 仮想ネットワーク ゲートウェイ</li><li><span class='opt-label'>D.</span> インターネット ルーティング</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. 仮想ネットワーク ゲートウェイ<div class='note'><strong>解説：</strong><br>VPN ゲートウェイは、仮想ネットワークとオンプレミスの場所の間でパブリッ<br>ク接続を使って暗号化されたトラフィックを送信する仮想ネットワーク ゲー<br>トウェイの一種です。 VPN ゲートウェイを使用して、Azure バックボーン経<br>由で仮想ネットワーク間でトラフィックを送信することもできます。 VPN Gat<br>eway の接続は複数のリソースの構成に依存し、それぞれに構成可能な設定が<br>含まれます。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #2</div>
+          <div class="q">2. 次の仮想ネットワークを含むAzure サブスクリプションがあります。<br>・VNet1: 10.10.0.0/16 の IP アドレス空間があり、Windows Server実行される<br>VM1 という名前の仮想マシンをホストする Subnet1 (10.10.1.0/24) という名前のサブネットが含まれています。<br>・VNet2: 10.20.0.0/16 の IP アドレス空間があり、Windows Server実行される VM2 と<br>いう名前の仮想マシンをホストする Subnet2 (10.20.1.0/24) という名前のサブネットが含まれています。<br>VNet1 と VNet2 は、仮想ネットワーク ピアリングを使用して接続されます。<br>ユーザーは、VM1 が VM2 に接続できないことを報告します。<br>VM1 から 10.20.0.0/16 サブネットへのトラフィックが次ホップとして<br>仮想ネットワーク ピアリングを使用しているかどうかを確認する必要があります。<br>何を使用する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> VM1 から VM2 へのAzure Network Watcherでの接続のトラブルシューティング</li><li><span class='opt-label'>B.</span> VM1 のネットワーク インターフェイスの有効なルート</li><li><span class='opt-label'>C.</span> Azure Network Watcher の VM1 のネットワーク インターフェイスに対する次のホップ</li><li><span class='opt-label'>D.</span> VM1 のネットワーク コントローラー ロール</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. VM1 のネットワーク インターフェイスの有効なルート<div class='note'><strong>解説：</strong><br>目的：4.1 Azureでの仮想ネットワークの構成と管理<br>この項目のテスト内容: 仮想ネットワークとサブネットを作成して構成する<br>根拠：<br>VM1 のネットワーク インターフェイスで有効なルートを表示すると、<br>Azure が送信トラフィックに適用するすべてのシステム、ピアリング、<br>およびユーザー定義のルートが表示されます。<br>これには、10.20.0.0/16 プレフィックスの次のホップの種類も含まれます。<br>接続のトラブルシューティングでは到達可能性が検証されますが、<br>ルーティングの決定は表示されません。<br>Azure Network Watcher次ホップは、仮想マシンから出るトラフィックの<br>次のルーティング ホップ (種類、IP アドレス、ルート テーブル ID) を<br>識別する診断ツールです。 次ホップでは、ルーティングの決定は表示されません。<br>Windows Serverのネットワーク コントローラーの役割は、<br>ソフトウェア定義ネットワーク (SDN) の一元的でプログラム可能な管理ポイントです。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #3</div>
+          <div class="q">3. 4 つのサブネットを含むAzure仮想ネットワークがあります。<br>各サブネットには、10 個の仮想マシンが含まれています。<br>各サブネット上の 2 つの仮想マシンへの TCP ポート 8080 経由の<br>受信トラフィックを許可するネットワーク セキュリティ グループ (NSG) を<br>構成する予定です。 NSG は各サブネットに関連付けられます。<br>可能な限り少ない数の NSG 規則を使用して受信アクセスを<br>構成するソリューションを推奨する必要があります。<br>NSG 内の宛先として何を使用する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> アプリケーション セキュリティ グループ</li><li><span class='opt-label'>B.</span> サービス タグ</li><li><span class='opt-label'>C.</span> 仮想マシンのサブネット</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. アプリケーション セキュリティ グループ<div class='note'><strong>解説：</strong><br>アプリケーション セキュリティ グループを使用すると、<br>複数の仮想マシンのネットワーク インターフェイスをグループ化し、<br>NSG ルールのソースまたは宛先としてそのグループを使用できます。<br>ネットワーク インターフェイスは、同じ仮想ネットワーク内にある必要があります。<br>各仮想マシンの IP アドレスを宛先として使用できますが、<br>仮想マシンごとにルールを作成する必要があります。<br>サブネットを使用するには 4 つのルールが必要となり、<br>それらのサブネット上のすべての仮想マシンへのトラフィックも許可されます。<br>サービス タグは、Azure App ServiceやAzure Backupなど、特定のAzure サービス用です。<br>Azure アプリケーション セキュリティ グループの概要 |Microsoft Learn<br>ネットワーク セキュリティ グループの構成 - トレーニング |Microsoft Learn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #4</div>
+          <div class="q">4. NSG1、NSG2、NSG3 という名前の 3 つの<br>ネットワーク セキュリティ グループ (NSG) があります。<br>ポート 80 は NSG3 ではブロックされ、NSG1 と NSG2 では許可されています。<br>次の構成を持つ 4 つのAzure仮想マシンがあります。<br>VM1:<br>サブネット: Subnet1<br>ネットワーク カード:NIC1<br>NIC1 は NSG2 に関連付けられています。<br>VM2:<br>サブネット: Subnet1<br>ネットワーク カード:NIC2<br>NIC2 は NSG3 に関連付けられています。<br>VM3:<br>サブネット:Subnet3<br>ネットワーク カード:NIC3<br>NIC3 は NSG3 に関連付けられています。<br>VM4:<br>サブネット:Subnet2<br>次のサブネットがあります。<br>Subnet1 は NSG1 に関連付けられています。<br>Subnet2 は NSG3 に関連付けられています。<br>Subnet3 には NSG が関連付けられていません。<br>ポート 80 上でインターネット経由でアクセスできる仮想マシンはどれですか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> VM1</li><li><span class='opt-label'>B.</span> VM2</li><li><span class='opt-label'>C.</span> VM3</li><li><span class='opt-label'>D.</span> VM4</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. VM1<div class='note'><strong>解説：</strong><br>VM1 では、Subnet1 に割り当てられている NSG と<br>NIC1 カードの両方がポート 80 のトラフィックを許可しています。<br>VM2 では、NSG1 はトラフィックを許可していますが、<br>NSG3 はネットワーク インターフェイスのトラフィックをブロックします。<br>VM3 と VM4 では、NSG3 によってトラフィックがブロックされます。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #5</div>
+          <div class="q">5. 会社は、オンプレミスからAzureにサーバーを移行することを計画しています。<br>1 つの仮想ネットワーク上に開発、テスト、運用の仮想マシンが配置されます。<br>開発、テスト、運用の各仮想マシン間のトラフィックを特定のポートに<br>制限する必要があります。<br>何を使用する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> ネットワーク セキュリティ グループ (NSG)</li><li><span class='opt-label'>B.</span> Azure ファイアウォール</li><li><span class='opt-label'>C.</span> Azure ロード バランサー</li><li><span class='opt-label'>D.</span> Azure仮想ネットワーク</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. ネットワーク セキュリティ グループ (NSG)<div class='note'><strong>解説：</strong><br>特定のポートに対して TCP または ICMP トラフィックを許可するように<br>ネットワーク セキュリティ グループ (NSG) 規則を構成する必要があります。<br>Azure Firewallは、複数の仮想ネットワーク間でAzure サービスを<br>保護するマネージド サービスです。 バックエンド サーバー間で<br>受信トラフィックを分散するためにロード バランサーが使用されます。<br>Azure VPN は、オンプレミスとAzureの間に接続を確立するために使用されます。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #6</div>
+          <div class="q">6. Azure サブスクリプションがある。<br>ピアリングされる 4 つのAzure仮想ネットワークを実装する予定です。<br>すべての仮想マシンは、contoso.com の DNS サフィックスを使用します。<br>すべての仮想マシンが FQDN を使用して通信できるように、<br>仮想ネットワークの名前解決を構成する必要があります。<br>このソリューションでは、管理作業を最小限に抑える必要があります。<br>何を使用する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> Azure仮想マシン上の DNS サーバー</li><li><span class='opt-label'>B.</span> Azure プライベート DNS ゾーン</li><li><span class='opt-label'>C.</span> Azure パブリックDNSゾーン</li><li><span class='opt-label'>D.</span> Azure提供の名前解決</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. Azure プライベート DNS ゾーン</div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #7</div>
+          <div class="q">7. 4 つの仮想マシンを含むAzure サブスクリプションがある。 各仮想マシンは、<br>異なる仮想ネットワーク上のサブネットに接続されています。 VM1 という名前の仮<br>想マシンに DNS サーバーの役割をインストールします。 VM1 の IP アド<br>レスを DNS サーバーとして使用するように各仮想ネットワークを構成します。<br>4つの仮想マシンすべてが、VM1 を使用して IP アドレスを解決できるようにす<br>る必要があります。 どうすればよいでしょうか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 4 つの仮想マシンすべてに DNS サーバーを構成します。</li><li><span class='opt-label'>B.</span> ネットワーク ピアリングを構成します。</li><li><span class='opt-label'>C.</span> ルート テーブルを作成し、4 つのサブネットすべてに関連付けます。</li><li><span class='opt-label'>D.</span> サイト間 (S2S) VPN を作成します。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. ネットワーク ピアリングを構成します。</div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #8</div>
+          <div class="q">8. Web ファーム内の複数の VM にトラフィックを分散するAzure Load<br>Balancerを会社がデプロイしました。 ユーザーは、Web アプリにアクセス<br>するときに断続的な接続タイムアウトを報告します。 接続タイムアウトの問題を解決し<br>、ロード バランサーによってトラフィックが均等に分散されるようにする必要がありま<br>す。 どうすればよいでしょうか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 分散モードを 5 タプル ハッシュに変更します。</li><li><span class='opt-label'>B.</span> ロード バランサーの正常性プローブを構成します。</li><li><span class='opt-label'>C.</span> ソース IP アフィニティを使用してセッション永続化を有効にします。</li><li><span class='opt-label'>D.</span> ロード バランサーを上位の SKU にアップグレードします。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. 分散モードを 5 タプル ハッシュに変更します。<div class='note'><strong>解説：</strong><br>分散モードを 5 タプル ハッシュに変更すると、複数のパラメーターを考慮してトラ<br>フィックが均等に分散されるため、接続タイムアウトの解決に役立ちます。 ロード バ<br>ランサーの正常性プローブを構成しても、内部トラフィックの分散や接続タイムアウトの<br>解決には影響しません。 ソース IP アフィニティを使用してセッション永続化を有<br>効にすると、トラフィックの分散が不均一になり、同じクライアントからの要求が同じ<br>VM に転送され、問題は解決されません。 分散モードに対処せずにロード バランサ<br>ーを上位の SKU にアップグレードすると、不均一なトラフィック分散や接続タイム<br>アウトの問題は解決されません。 Azure Load Balancer</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #9</div>
+          <div class="q">9. 組織では、Azure Load Balancerを使用して、Web アプリケーシ<br>ョンをホストしている VM のトラフィックを管理します。 ユーザーは不均一なトラ<br>フィック分散を体感しており、一部の VM が他の VM よりも多くのトラフィック<br>を受信しています。 バックエンド プール内のすべての VM 間でトラフィックが確<br>実に均一に分散されるように、ロード バランサーを構成する必要があります。 どうす<br>ればよいでしょうか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> プールにさらに VM を追加します。</li><li><span class='opt-label'>B.</span> 負荷分散規則の設定を調整します。</li><li><span class='opt-label'>C.</span> セッション永続化を無効にします。</li><li><span class='opt-label'>D.</span> セッション永続化 (ソース IP アフィニティ) を有効にします。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. セッション永続化を無効にします。<div class='note'><strong>解説：</strong><br>セッション永続化を無効にすると、トラフィックを同じ VM に転送するアフィニティ<br>が削除されることで、トラフィックの均等な分散が確保されます。 負荷分散規則の設定<br>を調整することはソリューションのように思えるかもしれませんが、不均一な分散の根本<br>原因には対処していません。 ソース IP アフィニティを有効にすると、セッション<br>永続化が維持され、トラフィックの不均一な分散が悪化する場合があります。 VM を<br>さらに追加しても、セッション永続化の設定によって発生する分散の問題は解決しません<br>。 Azure 仮想マシンのネットワーク設定を構成する - トレーニング | M<br>icrosoft Learn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">複数選択</span> #10</div>
+          <div class="q">10. 組織は、Microsoft Azure Standard Load Balanc<br>erを使用して、バックエンド プール内の複数の仮想マシン (VM) にトラフィッ<br>クを分散します。 ユーザーは、これらの VM 上のアプリケーションに関する断続的<br>な接続の問題を報告しています。 接続の問題をトラブルシューティングして解決する必<br>要があります。 実行する必要がある 3 つのアクションはどれですか? 各正しい回<br>答が、解答の一部を成します。</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> ヘルスプローブの構成を確認します。</li><li><span class='opt-label'>B.</span> VM が構成されたポートに応答することを確認します。</li><li><span class='opt-label'>C.</span> タイムアウトの設定を増やします。</li><li><span class='opt-label'>D.</span> セッション永続化の設定を変更します。</li><li><span class='opt-label'>E.</span> VM を再起動します。</li><li><span class='opt-label'>F.</span> NSG 規則で受信トラフィックが許可されていることを確認します。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. ヘルスプローブの構成を確認します。 ／ B. VM が構成されたポートに応答することを確認します。 ／ F. NSG 規則で受信トラフィックが許可されていることを確認します。<div class='note'><strong>解説：</strong><br>Microsoft Azure Standard Load Balancerに関<br>する接続の問題をトラブルシューティングして解決するには、正常性プローブの構成を確<br>認し、構成されたポートに VM が応答していることを確認し、NSG ルールで受信<br>トラフィックが許可されていることを確認することが不可欠です。 これらのアクション<br>は、トラフィックが VM に到達するのを妨げる可能性のある構成の誤りに対処します<br>。 セッション永続化の設定を変更したり、タイムアウト設定を増やしたり、VM を再<br>起動したりしても、接続の問題は直接解決されず、新たな制限や誤解が生じる場合があり<br>ます。 セキュリティで保護されたストレージ エンドポイント |Microsoft<br>Learn ネットワーク セキュリティ グループの規則を作成する |Micro<br>soft Learn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">複数選択</span> #11</div>
+          <div class="q">11. RG1 という名前のリソース グループを含むAzure サブスクリプションがある<br>。 RG1 には、VM1 という名前のAzure仮想マシンが含まれています。<br>VM1 をテンプレートとして使用して、新しいAzure仮想マシンを作成する必要<br>があります。 このタスクを完了するために使用できる 3 つの方法はどれです<br>か? 正しい解答はそれぞれ完全な解決策を示します。</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> Azure Cloud Shellから、Get-AzVM コマンドレットと New-AzVM コマンドレ<br>ットを実行します。</li><li><span class='opt-label'>B.</span> Azure Cloud Shellから、Save-AzDeploymentScriptLog コマンドレットと<br>New-AzResourceGroupDeployment コマンドレットを実行します。</li><li><span class='opt-label'>C.</span> Azure Cloud Shellから、Save-AzDeploymentTemplate コマンドレットと<br>New-AzResourceGroupDeployment コマンドレットを実行します。</li><li><span class='opt-label'>D.</span> RG1 から Export template を選択し、Download を選択し、Azure Cloud<br>Shellから New-AzResourceGroupDeployment コマンドレットを実行します。</li><li><span class='opt-label'>E.</span> VM1 から [テンプレートのエクスポート]、[デプロイ] の順に選択します</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>D. RG1 から Export template を選択し、Download を選択し、Azure Cloud<br>Shellから New-AzResourceGroupDeployment コマンドレットを実行します。 ／ E. VM1 から [テンプレートのエクスポート]、[デプロイ] の順に選択します<div class='note'><strong>解説：</strong><br>RG1 から、[テンプレートのエクスポート] ページから [ダウンロード] オプ<br>ションを選択すると、リソース グループのプロパティから Azure<br>Resource Manager (ARM) テンプレートがエクスポートされます<br>。 その後、New-AzResourceGroupDeployment コマンド<br>レットを実行して、ARM テンプレートをデプロイできます。 Save-AzDep<br>loymentTemplate コマンドレットを使用すると、リソース ARM テ<br>ンプレートを保存できます。 その後、New-AzResourceGroupDep<br>loyment コマンドレットを実行して、ARM テンプレートをデプロイできます<br>。 VM1 から、[テンプレートのエクスポート] ページから [デプロイ] オプ<br>ションを選択すると、新しいAzure仮想マシンをデプロイし、VM1 の構成をテ<br>ンプレートとして使用できます。 Save-AzDeploymentScriptLog コマンドレッ<br>トを使用して、デプロイ スクリプト実行のログを保存します。 Get-AzVM コ<br>マンドレットは、Azure サブスクリプションで作成された仮想マシンの一覧を生成します。<br>テンプレートをエクスポートするにはAzureポータルを使用する</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #12</div>
+          <div class="q">12. Azure Blob Storage コンテナーに格納されている deploy.<br>json という名前のAzure Resource Manager (ARM)<br>テンプレートがあります。 New-AzDeployment コマンドレットを実行<br>して、テンプレートをデプロイする予定です。 テンプレートを参照するには、どのパラ<br>メーターを使用する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> [-Tag]</li><li><span class='opt-label'>B.</span> [-Templatefile]</li><li><span class='opt-label'>C.</span> [-TemplateSpecId]</li><li><span class='opt-label'>D.</span> [-TemplateUri]</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>D. [-TemplateUri]<div class='note'><strong>解説：</strong><br>PowerShell デプロイ コマンドレットを使用すると、リソース グループに<br>テンプレート スペックとして、または Web ベースの場所からローカルに格納され<br>ている JSON テンプレートをデプロイできます。 -TemplateUri パ<br>ラメーターを使用して、GitHubやAzure Blob Storage アカウ<br>ントなどの Web ベースの場所を指定できます。 -Templatefile を<br>使用して、ローカル ファイルを指定できます。 -TemplateSpecId を<br>使用して、テンプレート スペックとしてAzureに保存されたテンプレートを指定で<br>きます。<br>可用性のオプションから仮想マシン スケール セットを構成する必要があります。 A</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #13</div>
+          <div class="q">13. Windows Serverを実行するAzure仮想マシンを作成しています。 V<br>M1 が仮想マシン スケール セットの一部になるようにする必要があります。 仮想<br>マシンの作成時に構成する必要がある設定はどれですか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 可用性のオプション</li><li><span class='opt-label'>B.</span> Azure スポット インスタンス</li><li><span class='opt-label'>C.</span> 管理</li><li><span class='opt-label'>D.</span> リージョン</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. 可用性のオプション<div class='note'><strong>解説：</strong><br>zureスポット インスタンスは、割引価格で仮想マシンを追加するために使用されま<br>す。 リージョンは、可用性オプションの構成には影響しません。 管理設定を使用する<br>と、仮想マシンの監視と管理のオプションを構成できます。 Azure 仮想マシンの<br>使用可能性オプション - Azure 仮想マシン |Microsoft Lear<br>n 仮想マシンの可用性の構成 - トレーニング |Microsoft Learn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #14</div>
+          <div class="q">14. 会社は、4 つのAzure仮想マシンでアプリケーションをホストすることを計画して<br>います。 1 つのAzure データセンターで障害が発生した場合は、少なくとも<br>2 つの仮想マシンを使用できるようにする必要があります。 仮想マシンに対してどの<br>可用性オプションを選択する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 可用性セット</li><li><span class='opt-label'>B.</span> 可用性ゾーン</li><li><span class='opt-label'>C.</span> スケール セット</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. 可用性ゾーン<div class='note'><strong>解説：</strong><br>データセンター レベルの障害から保護する際に、複数のマシンへの接続が必要な場合は<br>、仮想マシンがさまざまな可用性ゾーンにデプロイされるようにする必要があります。<br>Azure リージョンと可用性ゾーンとは |Microsoft Learn 仮想<br>マシンの可用性の構成 - トレーニング |Microsoft Learn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #15</div>
+          <div class="q">15. 仮想マシンをデプロイするには、米国東部Azureリージョンの可用性セットを使用し<br>ます。 2 つの障害ドメインと 10 個の更新ドメインに 18 台の仮想マシンを<br>デプロイしました。 Microsoft、米国東部リージョンで計画的な物理ハードウ<br>ェア メンテナンスを実行しました。 使用不可になる仮想マシンは最大で<br>いくつですか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 2</li><li><span class='opt-label'>B.</span> 8</li><li><span class='opt-label'>C.</span> 9</li><li><span class='opt-label'>D.</span> 18</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. 2<div class='note'><strong>解説：</strong><br>18 個の仮想マシンが 10 個の更新ドメイン間で共有されています。 最初の 1<br>0 個の仮想マシンは 10 個の更新ドメインに移動するため、8 つの更新ドメイン<br>に 2 つの仮想マシンが含まれます。 物理的なハードウェア メンテナンスがある場<br>合、一部の仮想マシンは構成に基づいて使用できなくなります。 ラックの障害が発生し<br>た場合、18 個の仮想マシンが 2 つの障害ドメインに分散され、それぞれ 9 個<br>の仮想マシンになります。 Availability sets の概要 - Azu<br>re 仮想マシン |Microsoft Learn 仮想マシンの可用性の構成 -<br>トレーニング |Microsoft Learn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">複数選択</span> #16</div>
+          <div class="q">16. Azure仮想マシンをデプロイする予定です。 Azureスポット インスタンスを<br>使用するかどうかを評価しています。 Azureスポット インスタンスが削除される<br>原因となる 2 つの要因はどれですか? 正しい解答はそれぞれ完全な解決策を示しま</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> す。</li><li><span class='opt-label'>B.</span> インスタンスの平均 CPU 使用率</li><li><span class='opt-label'>C.</span> Azure容量のニーズ</li><li><span class='opt-label'>D.</span> インスタンスの現在の価格</li><li><span class='opt-label'>E.</span> 一日のうちの時間</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. Azure容量のニーズ ／ D. インスタンスの現在の価格<div class='note'><strong>解説：</strong><br>Azureスポット インスタンスを使用すると、仮想マシンを低コストでプロビジョニ<br>ングできますが、これらの仮想マシンは、Azureが他の従量課金制ワークロードの容<br>量を必要とする場合や、スポット インスタンスの価格が設定した最大価格を超えた場合<br>に、Azureによって停止できます。 これらの仮想マシンは、開発、テスト、または<br>特定の SLA を必要としないワークロードに適しています。 Azureスポット仮<br>想マシンを使用 - Azure 仮想マシン | Microsoft Learn<br>仮想マシンの可用性の構成 - トレーニング |Microsoft Learn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #17</div>
+          <div class="q">17. vmstorageaccount1 という名前のAzure Storage アカウントを含む<br>Azure サブスクリプションがあります。 container1 と<br>いう名前の Azure コンテナー インスタンスを作成します。 container1 の<br>永続ストレージを構成する必要があります。 vmstorageaccount1 で<br>何を作成する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> BLOB コンテナー</li><li><span class='opt-label'>B.</span> ファイル共有</li><li><span class='opt-label'>C.</span> キュー</li><li><span class='opt-label'>D.</span> テーブル</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. ファイル共有<div class='note'><strong>解説：</strong><br>Azure コンテナー インスタンス (Docker コンテナー) は、ファイル<br>ストレージ共有Azureディレクトリとしてマウントし、それらを永続的ストレージ<br>として使用できます。 Azure コンテナー インスタンスは、永続ストレージ B<br>LOB コンテナー、キュー、およびテーブルとしてマウントおよび使用できません。<br>. Azure File Storage を使用する永続的なDockerボリュー<br>ム | Azureブログおよび更新情報 | Microsoft Azure Az<br>ure Container Instances を構成する - トレーニング |<br>Microsoft Learn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #18</div>
+          <div class="q">18. 開発チームは、Azure コンテナー インスタンスのデプロイを計画しています。<br>コンテナーには永続ストレージ レイヤーが必要です。 次のうち、使用する必要がある<br>のはどのサービスですか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> Azure Blob Storage</li><li><span class='opt-label'>B.</span> Azure Files</li><li><span class='opt-label'>C.</span> Azure Queue Storage（Azureのキュー ストレージ）</li><li><span class='opt-label'>D.</span> Azure SQL Database</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. Azure Files<div class='note'><strong>解説：</strong><br>Azure Filesを使用して、Azure Container Instanc<br>esのデータを保持できます。 Azure Filesでは、業界標準のサーバー メ<br>ッセージ ブロック (SMB) プロトコルを介してアクセスできる、Azure S<br>torageでホストされるフル マネージドのファイル共有が提供されます。 Azu<br>re Files ボリュームをコンテナーグループにマウントする - Azure<br>Container Instances | Microsoft Learn Ex<br>plore Azure Storage サービス - トレーニング |Micro<br>soft Learn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #19</div>
+          <div class="q">19. cont1 という名前のAzure コンテナー アプリを含むAzure サブスク<br>リプションがある。 cont1 にスケーリング ルールを追加する予定です。 Az<br>ure Service Busで受信したメッセージに基づいて cont1 レプリ<br>カが作成されるようにする必要があります。 どのスケール トリガーを使用する必要が<br>ありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> CPU 使用率</li><li><span class='opt-label'>B.</span> イベント駆動</li><li><span class='opt-label'>C.</span> HTTP トラフィック</li><li><span class='opt-label'>D.</span> メモリ使用量</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. イベント駆動<div class='note'><strong>解説：</strong><br>Azure Container Appsでは、一連のトリガーでレプリカと呼ばれる<br>新しいインスタンスを作成できます。 Azure Service Busの場合、イ<br>ベント ドリブン トリガーを使用してエスカレーション メソッドを実行できます。<br>残りのスケール トリガーでは、Azure サービス バス内のメッセージに基づくス<br>ケール ルールを使用できません。 Azure Container Apps での<br>スケーリング |Microsoft Learn Azure Container<br>Instances の構成 - トレーニング | Microsoft Learn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #20</div>
+          <div class="q">20. App1 という名前のコンテナー アプリを含むAzure サブスクリプションがあ<br>る。 App1 は、キャッシュされたデータを使用するように構成されています。 新<br>しいコンテナーを作成する予定です。 新しいコンテナーでは App1 によって使用<br>されるキャッシュが自動的に更新されるようにする必要があります。 どの種類のコンテ<br>ナーを構成する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> BLOB</li><li><span class='opt-label'>B.</span> 初期化</li><li><span class='opt-label'>C.</span> 特権</li><li><span class='opt-label'>D.</span> サイドカー</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>D. サイドカー<div class='note'><strong>解説：</strong><br>Azure Container Appsは、Kubernetes とコンテナー<br>オーケストレーションの詳細を管理します。 Azure Container App<br>sのコンテナーでは、任意のランタイム、プログラミング言語、または開発スタックを使<br>用できます。 1 つのコンテナー アプリで複数のコンテナーを定義して、サイドカー<br>パターンを実装できます。たとえば、共有ボリューム内のプライマリ アプリ コンテ<br>ナーからログを読み取り、ログ サービスに転送するエージェントなどです。 Azur<br>e Container Apps のコンテナ | Microsoft Learn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">複数選択</span> #21</div>
+          <div class="q">21. 複数のリソース グループとAzure App Service Web アプリを含<br>むAzure サブスクリプションがある。 RG1 という名前のリソース グループ<br>は、appservice1 という名前の Web アプリをホストしています。 A<br>pp Service は SSL 証明書を使用します。 RG2 という名前のリソ<br>ース グループを作成します。 RG1 内のすべてのリソースを RG2 に移動する<br>予定です。 実行する必要がある 2 つのアクションはどれですか? 各正しい回答が</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 、解答の一部を成します。</li><li><span class='opt-label'>B.</span> RG2 に新しい App Service プランを作成します。</li><li><span class='opt-label'>C.</span> RG2 に新しい Web アプリを作成します。</li><li><span class='opt-label'>D.</span> RG1 から SSL 証明書を削除し、RG2 にアップロードします。</li><li><span class='opt-label'>E.</span> すべてのリソースを RG1 から RG2 に移動します。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>D. RG1 から SSL 証明書を削除し、RG2 にアップロードします。 ／ E. すべてのリソースを RG1 から RG2 に移動します。<div class='note'><strong>解説：</strong><br>SSL 証明書を削除する必要があります。<br>他のすべてのリソースを RG2 に移動する必要があります。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">複数選択</span> #22</div>
+          <div class="q">22. App1 という名前のAzure App Service Web アプリを含むA<br>zure サブスクリプションがある。 診断ログの構成は次のとおりです。 アプリケ<br>ーション ログ (ファイルシステム):エラー アプリケーション ログ (ブロブ)<br>: 情報 詳細なエラー メッセージ:警告 Web サーバーのログ記録:&quot;詳細&quot;<br>警告以上をすべて格納するように診断ログを構成する必要があります。 どの種類の診断<br>ログと重大度を有効にする必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> アプリケーション ログ (BLOB)</li><li><span class='opt-label'>B.</span> アプリケーション ログ (ファイルシステム)</li><li><span class='opt-label'>C.</span> 詳細なエラー メッセージ</li><li><span class='opt-label'>D.</span> 詳細</li><li><span class='opt-label'>E.</span> 警告</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. アプリケーション ログ (BLOB) ／ B. アプリケーション ログ (ファイルシステム) ／ E. 警告<div class='note'><strong>解説：</strong><br>アプリケーションログ (Blob) の診断を有効にする必要があります。この診断は<br>1週間以上保存可能です。 警告、エラー、クリティカルのログ メッセージを格納する<br>には、重大度レベルを警告に設定する必要もあります。 診断ログを有効にする - A<br>zure App Service |Microsoft Learn Azure<br>App Service を構成 - トレーニング | Microsoft Lea<br>rn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #23</div>
+          <div class="q">23. Azure サブスクリプションがある。 Linux ベースの Docker コン<br>テナーに Web アプリをデプロイする予定です。 次の要件を満たす Web アプ<br>リのデプロイのソリューションを推奨する必要があります。<br>・カスタム ドメイン名をサポートする<br>・需要に基づいて自動的にスケールアウトする機能を提供する<br>・管理作業を最小限に抑える<br>・コストを最小限に抑える<br>どのソリューションを推奨するべきですか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> Azure App Service</li><li><span class='opt-label'>B.</span> Azure Container Instances</li><li><span class='opt-label'>C.</span> Azure Kubernetes Service (AKS)</li><li><span class='opt-label'>D.</span> Azure 仮想マシンスケールセット</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. Azure App Service<div class='note'><strong>解説：</strong><br>Azure App Serviceは、記載されているすべての要件を満たします。<br>Azure Virtual Machine Scale Sets、Azure K<br>ubernetes Service (AKS)、およびAzure Contain<br>er Instancesは管理が難しく、コストがかかります。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">複数選択</span> #24</div>
+          <div class="q">24. RG1 という名前のリソース グループを含むAzure サブスクリプションがある<br>。 RG1 には VM1 と VM2 という名前の 2 つの仮想マシンが含まれて<br>います。 VM1 から VM2 へのすべてのネットワーク トラフィックを検査する<br>必要があります。ソリューションでは、Azure Monitorメトリックを使用す<br>る必要があります。 実行する必要がある 2 つのアクションはどれですか? 各正し<br>い回答が、解答の一部を成します。</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> ログ アラートを構成する</li><li><span class='opt-label'>B.</span> ネットワーク入力とネットワーク出力を構成する</li><li><span class='opt-label'>C.</span> AzureNetworkWatcherExtension をインストールする。</li><li><span class='opt-label'>D.</span> パケット キャプチャを使用する。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. AzureNetworkWatcherExtension をインストールする。 ／ D. パケット キャプチャを使用する。<div class='note'><strong>解説：</strong><br>可変パケット キャプチャAzure Network Watcher、仮想マシンと<br>の間のトラフィックを追跡するパケット キャプチャ セッションを作成できます。 パ<br>ケット キャプチャは、事後と事前に、ネットワークの異常を診断するのに役立ちます。<br>Tutorial: Azure ポータルを使用して 2 つの仮想マシン間のネッ<br>トワーク通信を監視する |Microsoft Learn Azure Netwo<br>rk Watcher でのパケット キャプチャへの導入 |Microsoft L<br>earn Azure Network Watcher の概要</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #25</div>
+          <div class="q">25. 仮想マシン、仮想ネットワーク、アプリケーション ゲートウェイ、ロード バランサー<br>を含むAzure サブスクリプションがある。 リソースのネットワーク正常性を監視<br>する必要があります。 どのAzure サービスを使用する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> Azure Monitor</li><li><span class='opt-label'>B.</span> Azure Network Watcher</li><li><span class='opt-label'>C.</span> Azure Resource Manager</li><li><span class='opt-label'>D.</span> ネットワーク セキュリティ グループ (NSG)</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. Azure Network Watcher<div class='note'><strong>解説：</strong><br>Azure Network Watcherには、Azure仮想ネットワーク上のリ<br>ソースの監視、診断、メトリックの表示、ログの有効化または無効化を行うツールが用意<br>されています。 Azure Resource Managerは、Azureのデプ<br>ロイと管理サービスです。 ネットワーク セキュリティ グループ (NSG) は、<br>監視ではなく、セキュリティにのみ使用されます。 Azure Monitorは、L<br>OG ANALYTICSにログ データを送信するために HTTP データ コレク<br>ター API に使用されます。 Azure Network Watcher |M<br>icrosoft Learn Azure Network Watcher 入門</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #26</div>
+          <div class="q">26. 20 個の仮想ネットワークと 500 個の仮想マシンを含むAzure サブスクリ<br>プションがあります。 VM501 という名前の新しい仮想マシンをデプロイします。<br>VM501 がサブスクリプション内の VM20 という名前の仮想マシンと通信で<br>きないことを検出しました。 問題の原因としてネットワーク セキュリティ グループ<br>(NSG) を疑っています。 NSG が通信をブロックしているかどうかを特定す<br>る必要があります。 このソリューションでは、管理作業を最小限に抑える必要がありま<br>す。 何を使用する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 診断ログ</li><li><span class='opt-label'>B.</span> IP フロー検証</li><li><span class='opt-label'>C.</span> 仮想ネットワーク フロー ログ</li><li><span class='opt-label'>D.</span> パケット キャプチャ</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. IP フロー検証<div class='note'><strong>解説：</strong><br>IP フロー検証を使用すると、送信元および宛先の IPv4 アドレス、ポート、プ<br>ロトコル (TCP または UDP)、トラフィックの方向 (受信または送信) を<br>指定できます。 IP フロー検証では、通信を妨げている特定のネットワーク セキュ<br>リティ グループ (NSG) を識別できます。 NSG フロー ログは、NSG<br>を通過する IP トラフィックに関する情報をログに記録できるAzure Netw<br>ork Watcherの機能です。 ログは問題の原因を特定するのに役立つ場合があ<br>りますが、より多くの構成と手動の評価が必要です。 パケット キャプチャを使用する<br>と、仮想マシンとの間で送受信されるトラフィックを追跡するパケット キャプチャ セ<br>ッションを作成できます。 パケット キャプチャは問題の範囲を絞り込むのに役立つ場<br>合がありますが、通信を妨げる特定の NSG は識別されません。 Azure Ne<br>twork Watcher |Microsoft Learn Azure Net<br>work Watcherへの導入 - トレーニング |Microsoft Lea<br>rn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #27</div>
+          <div class="q">27. さまざまなデータ ソースからデータを収集するLog Analytics ワークス<br>ペースがあります。 新しいAzure Monitorログ クエリを作成します。<br>共有ダッシュボードにグラフとして固定されたデータを表示する予定です。 共有ダッシ<br>ュボードにデータを表示できる最大日数はどれくらいですか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 14</li><li><span class='opt-label'>B.</span> 30</li><li><span class='opt-label'>C.</span> 90</li><li><span class='opt-label'>D.</span> 180</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. 30<div class='note'><strong>解説：</strong><br>共有ダッシュボードに表示されるデータは、最大 30 日間のみ表示できます。 Az<br>ure Monitor ワークブック チャートの視覚化 - Azure Moni<br>tor | Microsoft Learn Azure Monitorの紹介</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #28</div>
+          <div class="q">28. Azure Monitorの SecurityEvent テーブルから 1,00<br>0 個のイベントを返す Kusto クエリがあります。 Account 列で結果<br>を集計するようにクエリを構成する必要があります。 どの演算子を使用する必要があり<br>ますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 拡張する</li><li><span class='opt-label'>B.</span> プロジェクト</li><li><span class='opt-label'>C.</span> 要約</li><li><span class='opt-label'>D.</span> どこ</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. 要約<div class='note'><strong>解説：</strong><br>Summarize は、1 つ以上のデータ列のレコードをグループ化するために使用<br>されます。 Where は、行をフィルター処理するために使用されます。 Proj<br>ectは、列の名前の変更と選択に使用されます。 Extend は、列を追加するた<br>めに使用されます。 Azure Monitor でのログ クエリの使用を開始する<br>- Azure Monitor |Microsoft Learn Azure<br>Monitorの紹介</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #29</div>
+          <div class="q">29. 複数のAzure仮想マシンと、Azure Recovery Services コ<br>ンテナーがあります。 仮想マシンは、既定のバックアップ ポリシーを使用して構成さ<br>れています。 既定のバックアップ ポリシーにおける仮想マシン バックアップの保有<br>期間は何ですか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 7 日</li><li><span class='opt-label'>B.</span> 14 日</li><li><span class='opt-label'>C.</span> 30 日間</li><li><span class='opt-label'>D.</span> 90 日間</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. 30 日間<div class='note'><strong>解説：</strong><br>既定では、仮想マシンのバックアップは 30 日間保持されます。 VM 設定からA<br>zure VM をバックアップする - Azure Backup |Micros<br>oft Learn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #30</div>
+          <div class="q">30. User1 という名前のユーザーと Vault1 という名前の Recovery<br>Services コンテナーを含むAzure サブスクリプションがあります。<br>Azure Backup レポートを使用して、保護されたリソースの状態を監視しま<br>す。 バックアップ レポートにエラー状態が表示されたら、User1 に電子メール<br>で通知する必要があります。 このソリューションでは、管理作業を最小限に抑える必要<br>があります。 最初に何をする必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> Vault1 プロパティを構成します。</li><li><span class='opt-label'>B.</span> Vault1 のアクセス制御 (IAM) 設定を構成します。</li><li><span class='opt-label'>C.</span> Azure Monitorでアクション グループを作成します。</li><li><span class='opt-label'>D.</span> Azure Monitorでアラート処理ルールを作成します。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. Azure Monitorでアクション グループを作成します。<div class='note'><strong>解説：</strong><br>目的： 5.2 バックアップと回復を実装する この項目のテスト内容: バックアッ<br>プのレポートとアラートを構成して解釈する 追加読書: よく寄せられる質問 - A<br>zure Backup監視とレポート - トレーニング |Microsoft L<br>earn 根拠： 正しい – Azure Monitorアラートに関連付ける前に<br>、電子メール通知ターゲットを定義するために最初にアクション グループを作成する必<br>要があります。バックアップ アラート通知を構成するときに必要な最初の手順になりま<br>す。 不正解 – コンテナーのプロパティと IAM の設定ではアラート通知が構成<br>されず、アラート処理ルールは、既存のアクション グループなしで通知を送信できない<br>オプションのアラート後修飾子です。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #31</div>
+          <div class="q">31. storage1 という名前のストレージ アカウントを含むAzure サブスクリ<br>プションがある。 storage1 へのアクセスをパートナー組織に提供する必要が<br>あります。 Storage1 へのアクセスは、24 時間後に自動的に期限切れにな<br>る必要があります。 何を構成する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 共有アクセス署名 (SAS)</li><li><span class='opt-label'>B.</span> アクセス キー</li><li><span class='opt-label'>C.</span> Azure Content Delivery Network (CDN)</li><li><span class='opt-label'>D.</span> ライフサイクル管理</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. 共有アクセス署名 (SAS)<div class='note'><strong>解説：</strong><br>SAS を使うと、ストレージ アカウント内のリソースに対してセキュリティ保護され<br>た委任アクセスが可能になります。 SAS を使用すると、時間制限を含め、クライア<br>ントがデータにアクセスする方法をきめ細かく制御できます。 アクセス キーとAzu<br>re CDNは、リソースへの永続的なアクセスを提供します。 アクセスを削除するに<br>は、手動の手順が必要になります。 ライフサイクル管理は不要です。 セキュリティ<br>Azure Storageの構成 - トレーニング |Microsoft Lea<br>rn Shared Access Signature (SAS) を使用したデー<br>タへの制限付きアクセスの許可 - Azure Storage |Microsof<br>t Learn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #32</div>
+          <div class="q">32. storage1 という名前のストレージ アカウントを含むAzure サブスクリ<br>プションがある。 今後 30 日間は、サードパーティ製アプリケーションに sto<br>rage1 へのアクセス権を付与する必要があります。 何を使用する必要があります<br>か?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 条件付きアクセス ポリシー</li><li><span class='opt-label'>B.</span> 共有アクセス署名</li><li><span class='opt-label'>C.</span> アクセス キー</li><li><span class='opt-label'>D.</span> Azure ロール</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. 共有アクセス署名<div class='note'><strong>解説：</strong><br>適切な解決策は、共有アクセス署名 (SAS) を使用することです。これは、SAS<br>のみがAzureストレージへの時間制限付きアクセスを指定できるためです。 アク<br>セス キーは、Azureストレージ アカウントへの無制限のアクセスを提供します。<br>Azure ロールは、時間制限のないAzure リソースへのアクセスや管理を提供<br>でき、条件付きアクセス ポリシーは、ユーザー ID、デバイス コンプライアンス、<br>場所、リスクなどのシグナルを評価してリアルタイムのアクセス決定を行うゼロ トラス<br>トの &quot;if-then&quot; ポリシー エンジンとして機能します。 Shared A<br>ccess Signature を検出する Shared Access Sign<br>ature について</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #33</div>
+          <div class="q">33. オンプレミス ネットワークがある。 VNet1 という名前の仮想ネットワークを含<br>むAzure サブスクリプションがある。 VNet1 は、ExpressRoute を使用して<br>オンプレミス ネットワークに接続されます。 次のアクションを実行します。<br>・storage1 という名前のストレージ アカウントを作成する<br>・VNet1 を storage1 に関連付け、ネットワーク ルーティングを Micros<br>oft ネットワーク ルーティングを使用するように構成します。 オンプレミス ネ<br>ットワークからの接続のみが storage1 へのアクセスを許可されていることを<br>確認する必要があります。 このソリューションでは、管理作業を最小限に抑える必要が<br>あります。 どうすればよいでしょうか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> storage1 のネットワーク設定を構成します。</li><li><span class='opt-label'>B.</span> ルーティング テーブルを作成します。 テーブルにフィルター 規則を追加します。</li><li><span class='opt-label'>C.</span> Shared Access Signature (SAS) を作成します。</li><li><span class='opt-label'>D.</span> ExpressRoute 回線を作成します。</li><li><span class='opt-label'>E.</span> ExpressRoute 接続にフィルターを作成します。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. storage1 のネットワーク設定を構成します。<div class='note'><strong>解説：</strong><br>適切な解決策は、ストレージ アカウントのネットワーク設定を構成することです。Az<br>ure Storageでは、特定の VNet またはオンプレミス ネットワーク<br>(ExpressRoute または VPN 経由) からのトラフィックのみが許可<br>されるように、ファイアウォールと仮想ネットワーク規則を有効にしてアクセスを制限で<br>きるためです。 この方法は、組み込みのネットワーク設定を利用するため、最小限の管<br>理作業で要件を直接満たします。 フィルター 規則を使用してルーティング テーブル<br>を作成しても、ストレージ アクセスはブロックされず、パケット ルーティングにのみ<br>影響します。 SAS トークンは認証とアクセス許可を制御しますが、要求のネットワ<br>ーク ソースは制限しません。 別の ExpressRoute 回線を作成し、フィ<br>ルターを構成すると、ストレージ アカウントのネットワーク 規則によって必要な制御<br>が既に提供されている場合、不要な複雑さが増します。 セキュリティで保護されたスト<br>レージ エンドポイント ストレージ アカウントへのネットワーク アクセスを制御す<br>る</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #34</div>
+          <div class="q">34. ネットワークには、contoso.com という名前の オンプレミスの Acti<br>ve Directory Services ドメイン (AD DS) ドメインが<br>含まれています。 ドメインには、Windows Serverを実行する Serv<br>er1 という名前のサーバーが含まれています。 ドメインは、contoso.co<br>m という名前のMicrosoft Entra テナントと同期されます。 sto<br>rage1 という名前のストレージ アカウントを含むAzure サブスクリプショ<br>ンがある。 サブスクリプションは contoso.com にリンクされています。<br>Server1 を使用して storage1 内のファイル共有にアクセスする予<br>定です。 最初に何をする必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> ファイル共有の設定から、ストレージ 1 の ID ベースのアクセスを構成します。</li><li><span class='opt-label'>B.</span> Server1 から、既存のローカル グループのメンバーシップを変更します。</li><li><span class='opt-label'>C.</span> Server1 から、storage1 のセキュリティ ファイル共有設定を変更します。</li><li><span class='opt-label'>D.</span> storage1 から、Shared Access Signature (SAS) を有効にします。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. ファイル共有の設定から、ストレージ 1 の ID ベースのアクセスを構成します。<div class='note'><strong>解説：</strong><br>適切な解決策は、storage1 上のAzure ファイル共有に対する ID ベ<br>ースのアクセスを最初に構成することです。これは、Microsoft Entra<br>ID (オンプレミス AD DS から同期) による認証と承認を有効にするためで<br>す。 ID ベースのアクセスを有効にしないと、Server1 はドメイン資格情報<br>を使用して共有にアクセスできません。 Server1 でのグループ メンバーシッ<br>プの変更またはファイル共有のセキュリティ設定の変更は、ID ベースのアクセスが構<br>成された後にのみ関連します。 Shared Access Signature (<br>SAS) はトークン ベースのアクセスを提供しますが、AD DS/Entra I<br>D とは統合されないため、シームレスなドメイン認証は許可されません。 そのため、<br>ファイル共有に対して ID ベースのアクセスを有効にすることが必要な最初の手順で<br>す。 SMB アクセスのAzure Files ID ベースの認証の確認 概要:<br>Azure ファイル共有の SMB 経由のオンプレミス Active Dire<br>ctory Domain Services 認証 アイデンティティおよびアクセス<br>制御</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">複数選択</span> #35</div>
+          <div class="q">35. Azure Data Lake Storage Gen2機能をサポートするAzu<br>re Storage アカウントを作成する必要があります。 使用できる 2 種類<br>のストレージ アカウントはどれですか? 正しい解答はそれぞれ完全な解決策を示しま</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> す。</li><li><span class='opt-label'>B.</span> プレミアム ブロック BLOB</li><li><span class='opt-label'>C.</span> プレミアムファイル共有</li><li><span class='opt-label'>D.</span> 標準汎用 v2</li><li><span class='opt-label'>E.</span> プレミアムページBLOBs</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. プレミアム ブロック BLOB ／ D. 標準汎用 v2<div class='note'><strong>解説：</strong><br>Data Lake Storageをサポートするには、ストレージ アカウントが<br>BLOB ストレージをサポートしている必要があります。BLOB ストレージは、標<br>準の汎用 v2 および Premium ブロック BLOB として使用できます。<br>さらに、ストレージ アカウントを作成するときに、階層型名前空間を有効にする必要<br>があります。 Azure Data Lake Storage Gen2用のストレ<br>ージ アカウントを作成する - Azure Storage |Microsoft<br>Learn ストレージ アカウントの種類を決定する - トレーニング | Mi<br>crosoft Learn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #36</div>
+          <div class="q">36. 次の要件を満たすAzure Storage アカウントを作成する必要があります。<br>・ 複数のAzureリージョンにデータを格納します<br>・プライマリとセカンダリの各リージョンからのデータの読み取りをサポートする<br>どの種類のストレージ冗長性を使用する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> ジオ冗長ストレージ (GRS)</li><li><span class='opt-label'>B.</span> ローカル冗長ストレージ (LRS)</li><li><span class='opt-label'>C.</span> 読み取りアクセス 地理的冗長ストレージ (RA-GRS)</li><li><span class='opt-label'>D.</span> ゾーン冗長ストレージ (ZRS)</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. 読み取りアクセス 地理的冗長ストレージ (RA-GRS)<div class='note'><strong>解説：</strong><br>セカンダリ リージョンからデータを読み取ることができるようにする必要があるため、<br>読み取り可能なジオ冗長ストレージ (RA-GRS) を選択する必要があります。<br>Data の冗長性 - Azure Storage |Microsoft Lea<br>rn レプリケーション戦略を決定する - トレーニング | Microsoft<br>Learn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #37</div>
+          <div class="q">37. Azure サブスクリプションがある。 storage1 という名前のストレージ<br>アカウントを作成する予定です。 storage1 が POSIX 準拠のアクセ<br>ス制御リスト (ACL) を提供するようにする必要があります。 storage1<br>を作成するときに、どのオプションを構成する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> アクセス層</li><li><span class='opt-label'>B.</span> 階層型名前空間</li><li><span class='opt-label'>C.</span> SFTP</li><li><span class='opt-label'>D.</span> バージョン レベルの不変サポート</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. 階層型名前空間<div class='note'><strong>解説：</strong><br>POSIX 準拠のアクセス制御リスト (ACL) を有効にするには、階層型名前空<br>間を使用する必要があります。 残りのオプションはストレージ アカウントに対して有<br>効ですが、POSIX に準拠した機能は提供されません。 Azure Data L<br>ake Storage Gen2 階層型名前空間 |Microsoft Lear<br>n ストレージ アカウントの構成 - トレーニング |Microsoft Lea<br>rn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #38</div>
+          <div class="q">38. 機密情報を格納する container1 という名前の BLOB コンテナーを持<br>つ storageaccount1 という名前のAzure Storage アカ<br>ウントがあります。 container1 のコンテンツが最終変更日から 6 か月<br>間変更または削除されないようにする必要があります。 何を構成する必要が<br>ありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> カスタム Azure ロール</li><li><span class='opt-label'>B.</span> ライフサイクル管理</li><li><span class='opt-label'>C.</span> 変更履歴フィード</li><li><span class='opt-label'>D.</span> 不変ポリシー</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>D. 不変ポリシー<div class='note'><strong>解説：</strong><br>時間に基づく保持ポリシーまたは法的ホールドポリシーを適用して、削除をブロックでき<br>ます。 不変ポリシーは、BLOB バージョンまたはコンテナーにスコープを設定でき<br>ます。 BLOB データの不変ストレージの概要 - Azure Storage<br>|Microsoft Learn 構成Azure Blob Storage -<br>トレーニング |Microsoft Learn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #39</div>
+          <div class="q">39. ファイル共有を含むAzure Storage アカウントがある。 インターネット<br>への送信トラフィックを制限するセキュリティで保護された場所から作業する複数のユー<br>ザーがいます。 セキュリティで保護された場所のユーザーが SMB プロトコルを使<br>用してAzureでファイル共有にアクセスできることを確認する必要があります。 セ<br>キュリティで保護された場所からのどの送信ポートを許可する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 80</li><li><span class='opt-label'>B.</span> 443</li><li><span class='opt-label'>C.</span> 445</li><li><span class='opt-label'>D.</span> 5671</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. 445<div class='note'><strong>解説：</strong><br>ファイル共有にアクセスするには、ポート 445 が開いている必要があります。 ポ<br>ート 5671 は、健康情報を Microsoft Entra に送信するために<br>使用されます。 推奨されますが、最新バージョンでは必須ではありません。 TLS/<br>SSL 証明書を検証するための CRL (証明書失効リスト) をダウンロードする<br>ためにポート 80 が使用されます。 ポート 443 は、たとえば AD DS<br>と Microsoft Entra を同期するために https トラフィックに<br>使用されます。 Hybrid ID に必要なポートとプロトコル - Azure<br>- Microsoft Entra |Microsoft Learn セキュリテ<br>ィ Azure Storageの構成 - トレーニング |Microsoft L<br>earn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #40</div>
+          <div class="q">40. Microsoft Entra テナントとオンプレミスの Active Directory ドメインに<br>複数のユーザーが含まれています。 セルフサービス パスワード リセット (SSPR) 機能を<br>構成する必要があります。 このソリューションで<br>は、コストを最小限に抑える必要があります。 どのMicrosoft Entra<br>IDエディションを使用する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> Microsoft Entra ID無料</li><li><span class='opt-label'>B.</span> Microsoft Entra ID P1</li><li><span class='opt-label'>C.</span> Microsoft Entra ID P2</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. Microsoft Entra ID P1<div class='note'><strong>解説：</strong><br>MICROSOFT ENTRA ID P1 と P2 のみが SSPR をサポー<br>トしますが、Microsoft Entra ID P1 は低コストのオプションで<br>す。 Azure Active Directoryのセルフサービスパスワードリセ<br>ットを有効化 - Microsoft Entra | Microsoft Lea<br>rn Azure Active Directoryのセルフサービス パスワード<br>リセットとは - トレーニング |Microsoft Learn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #41</div>
+          <div class="q">41. 次のユーザーを含むAzure サブスクリプションがあります。<br>・User1: メンバー<br>・User2: メンバー<br>・User3: ゲスト<br>・User4: メンバー サブ<br>スクリプションには、次の構成の Group1 という名前のグループが含まれています。<br>・メンバーシップの種類: 割り当て済み<br>・メンバー: User1、User2、User3<br>・所有者: User4 Microsoft 365 ライセンスを Group1 に割り当てます。<br>使用されるMicrosoft 365ライセンスはいく<br>つですか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 0</li><li><span class='opt-label'>B.</span> 1</li><li><span class='opt-label'>C.</span> 3</li><li><span class='opt-label'>D.</span> 4</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. 3<div class='note'><strong>解説：</strong><br>Microsoft Entra グループにライセンスを割り当てると、ライセンスは<br>グループの所有者ではなく、グループのメンバーのみが使用します。 この場合、Gro<br>up1 には User1、User2、User3 の 3 つのメンバーがあります<br>。 User3 はゲスト ユーザーですが、組織が制限付きゲスト ライセンスを構成<br>していない限り、ライセンスを割り当てるとライセンスが引き続き使用されます。 Us<br>er4 は所有者のみであり、メンバーではないため、この割り当てからライセンスを使<br>用することはありません。 そのため、合計 3 つのMicrosoft 365 ラ<br>イセンスが使用されます。 ライセンスの管理 Microsoft Entra ID<br>におけるグループベースのライセンスとは何ですか？ Microsoft 365<br>E3とE5の追加機能ライセンスを理解する</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #42</div>
+          <div class="q">42. あなたは、Group1 という名前のグループを含む、contoso.com とい<br>う名前のMicrosoft Entraテナントを持っている。 Group1 には<br>、次のユーザーが含まれています。 User1 — 型: メンバー;オンプレミスか<br>らの同期: はい User2 — 型: メンバー;オンプレミスからの同期: いい<br>え User3 — 型: ゲスト;オンプレミスからの同期: いいえ パスワード<br>ライトバックは、Microsoft Entra Connect Sync で有効<br>になっています。 Group1 のセルフサービス パスワード リセット (SSP<br>R) を有効にします。 SSPR を使用できるユーザーを特定する必要があります。<br>どのユーザーを識別する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> User2 のみ</li><li><span class='opt-label'>B.</span> User1 と User2 のみ</li><li><span class='opt-label'>C.</span> User2 と User3 のみ</li><li><span class='opt-label'>D.</span> User1、User2、User3</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. User1 と User2 のみ<div class='note'><strong>解説：</strong><br>SSPR を使用する資格があるスコープ内のユーザーには、SSPR の登録が必要で<br>す。 このシナリオでは、Group1 はスコープ内にあり、2 人のメンバー ユー<br>ザー (User1 と User2) と 1 人のゲスト ユーザー (User3<br>) が含まれています。 パスワード ライトバックが有効になっているため、同期され<br>たメンバー (User1) は SSPR を使用してオンプレミス AD に変更を<br>書き戻すことができます。クラウド専用メンバー (User2) はEntra ID<br>でリセットできます。両方とも登録する必要があります。 ゲスト ユーザー (Use<br>r3) は、リソース テナントの SSPR ではサポートされていないため (ホー<br>ム テナントでパスワードを管理します)、ここで登録する必要はありません。 Int<br>roduction Microsoft Entra ID でセルフサービス パス<br>ワード リセットを管理する 演習: セルフサービス パスワード リセットの構成と<br>デプロイ チュートリアル: オンプレミス環境での Microsoft Entra<br>のセルフサービス パスワード リセットのライトバックを有効にする 認証Micr<br>osoft Entra何ですか?</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #43</div>
+          <div class="q">43. contoso.com という名前のMicrosoft Entraテナントがある<br>。 すべてのユーザーはクラウド専用アカウントを持っています。 すべてのユーザーに<br>対してMicrosoft 365を展開する予定です。 新しいユーザーがテナントに<br>追加されると、Microsoft 365ライセンスがユーザーに自動的に割り当てら<br>れていることを確認する必要があります。 このソリューションでは、管理作業を最小限<br>に抑える必要があります。 何を構成する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> ダイナミックなグループ</li><li><span class='opt-label'>B.</span> ユーザー設定</li><li><span class='opt-label'>C.</span> アクセスレビュー</li><li><span class='opt-label'>D.</span> グループの全般設定</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. ダイナミックなグループ<div class='note'><strong>解説：</strong><br>目的： 1.1 Microsoft Entraユーザーとグループを管理する この<br>項目のテスト内容: ユーザーとグループのプロパティを管理する 追加読書: グルー<br>プの作成、構成、管理 - トレーニング |Microsoft Learn 正解で<br>す。 動的グループには、定義されたプロパティに基づいてユーザーが自動的に含まれる<br>ため、グループベースのライセンスに使用できるため、手動による介入なしにMicro<br>soft 365ライセンスが確実に割り当てられます。 不正解 – ユーザー設定で<br>は、既定のユーザー ロールのアクセス許可、ゲスト ユーザー アクセス、管理設定、<br>およびLinkedIn アカウント接続を構成できます。 不正解 - Micros<br>oft Entraアクセス レビューは、組織がグループ、アプリケーション、ロール<br>へのユーザー アクセスを定期的に確認して認定できるようにする ID ガバナンス機<br>能です。 不正解 – グループの一般的な設定を使用すると、セルフサービス グルー<br>プ管理を構成できます。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #44</div>
+          <div class="q">44. 次のリソース グループ、管理グループ、およびAzure サブスクリプションがあります。<br>・Sub1 という名前のサブスクリプション内の RG1 と RG2 という<br>名前の 2 つのリソース グループと、MG1 という名前の管理グループ。<br>・Sub2 という名前のサブスクリプション内の RG3 と RG4 という名前の 2 つ<br>のリソース グループと、MG1 という名前の管理グループ。<br>・Sub3 という名前のサブスクリプション内の RG5 と RG6 という名前の 2 つのリソース グ<br>ループと、MG1 という名前の管理グループ。<br>・Sub4 という名前のサブスクリプション内の RG10 と RG11 という名前の 2 つのリソース グループと、<br>MG2 という名前の管理グループ。<br>・Sub5 という名前のサブスクリプション内の RG11 と RG12 という名前の 2 つの<br>リソース グループと、MG2 という名前の管理グループ。<br>ユーザーがサブスクリプション内のすべてのリソースを表示<br>できるように、ユーザーにロールを割り当てる必要があります。 解答では、最小限の特<br>権の原則を使用する必要があります。 どのロールを割り当てる必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> すべてのサブスクリプションに対する課金リーダーロール</li><li><span class='opt-label'>B.</span> MG1 および MG2 の課金リーダーの役割</li><li><span class='opt-label'>C.</span> MG1 と MG2 の共同作成者役割</li><li><span class='opt-label'>D.</span> MG1 と MG2 の閲覧者役割</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>D. MG1 と MG2 の閲覧者役割<div class='note'><strong>解説：</strong><br>ユーザーにすべてのリソースへのアクセス権を付与する最も簡単な方法は、管理グル<br>ープ レベルでロールを割り当てることであるため、MG1 と MG2 の閲覧者ロー<br>ルを割り当てることは正しい方法です。 Azure ロールを割り当てる手順 - A<br>ZURE RBAC |Microsoft Learn Azure ロールベースの<br>アクセス制御 (Azure RBAC) を使用して Azure リソースを保護し<br>ます</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #45</div>
+          <div class="q">45. 複数の仮想マシンを含むAzure サブスクリプションがある。 User1 という<br>名前のユーザーが RG1 という名前のリソース グループ内のすべてのリソースを表<br>示できるようにする必要があります。 最小限の特権の原則を使用する必要があります。<br>どのロールを User1 に割り当てる必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 請求書リーダー</li><li><span class='opt-label'>B.</span> 投稿者</li><li><span class='opt-label'>C.</span> リーダー</li><li><span class='opt-label'>D.</span> タグ共同作成者</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. リーダー<div class='note'><strong>解説：</strong><br>閲覧者ロールはすべてのリソースを表示できますが、変更を加えることはできません。<br>共同作成者ロールは、すべてのリソースを管理できます。課金閲覧者ロールは課金データ<br>への読み取りアクセスのみを提供し、タグ共同作成者ロールを使用すると、エンティティ<br>自体へのアクセスを提供せずにエンティティ タグを管理できます。 Azure 組み<br>込みロール - Azure RBAC | Microsoft Learn Azu<br>re ロールベース アクセス制御 (Azure RBAC) を使用してAzure<br>リソースをセキュリティ保護します</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #46</div>
+          <div class="q">46. Azure サブスクリプションと User1 という名前のユーザーがいます。 ロ<br>ールを User1 に割り当てて、このユーザーがサブスクリプション内のすべての種<br>類のリソースを作成および管理できるようにする必要があります。 このソリューション<br>では、User1 が他のユーザーにロールを割り当てることができないことを確認する<br>必要があります。 User1 に割り当てる必要があるAzureロールは<br>どれですか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> API管理サービス寄稿者</li><li><span class='opt-label'>B.</span> 投稿者</li><li><span class='opt-label'>C.</span> 所有者</li><li><span class='opt-label'>D.</span> リーダー</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. 投稿者<div class='note'><strong>解説：</strong><br>共同作成者ロールを持つユーザーは、すべての種類のリソースを作成および管理できます<br>が、他のユーザーに新しいアクセスを委任することはできません。 閲覧者ロールを持つ<br>ユーザーは、既存のAzure リソースを表示できますが、それらに対してアクション<br>を実行することはできません。 API Management サービス共同作成者ロ<br>ールを持つユーザーは、API Management のサービスと API のみを<br>管理できます。 所有者ロールを持つユーザーには、他のユーザーにアクセス許可を委任<br>する権限を含め、すべてのリソースへのフル アクセスが提供されます。 Azure<br>組み込みロール - Azure RBAC | Microsoft Learn A<br>zure ロールベースのアクセス制御 (Azure RBAC) を使用して、Az<br>ure リソースをセキュリティで保護します</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #47</div>
+          <div class="q">47. 金融機関は、インフラストラクチャを強化するためにAzureを実装しています。 規<br>制に関する要件が原因で、厳密なアクセスの制御を維持する必要があります。 リソース<br>を変更することなく、財務チームがコストを表示し、Azure サービスの予算を管理<br>できるようにする必要があります。 サブスクリプション スコープで財務チームに割り<br>当てるべきロールはどれですか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> リーダー</li><li><span class='opt-label'>B.</span> 請求書リーダー</li><li><span class='opt-label'>C.</span> 投稿者</li><li><span class='opt-label'>D.</span> コスト管理寄与者</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>D. コスト管理寄与者<div class='note'><strong>解説：</strong><br>Cost Management 共同作成者ロールを使用すると、リソースを変更する<br>機能なしで、コストの表示と予算の管理ができるようになります。これは財務チームに適<br>しています。 課金閲覧者ロールが提供するのは、予算の管理ではなく、課金情報を表示<br>するためのアクセス権だけであるため、これは不正解です。 共同作成者ロールはリソー<br>スの管理を行えるため、これは不正解です。 閲覧者ロールは予算を管理するための権限<br>を提供しないため、不正解です。 Azure ロールベースのアクセス制御を使用して<br>Azure 環境へのアクセスを管理する - トレーニング | Microsof<br>t Learn Azure RBAC とは - トレーニング |Microsof<br>t Learn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">複数選択</span> #48</div>
+          <div class="q">48. RG1 という名前のリソース グループを含むAzure サブスクリプションがある<br>。 RG1 には、日次レポートを実行する仮想マシンが含まれています。 リソース<br>グループのコストが割り当てられた予算の 75% を超えた場合に、仮想マシンがシャ<br>ットダウンされるようにする必要があります。 実行する必要がある 2 つのアクショ<br>ンはどれですか? 各正しい回答が、解答の一部を成します。</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> Runbook タイプのアクション グループを作成し、[Scale Up VM] (VM のスケールアップ) を選択します。</li><li><span class='opt-label'>B.</span> Runbook タイプのアクション グループを作成し、アクションとして [Stop VM] (VM の停止) を選択します。</li><li><span class='opt-label'>C.</span> [コストの管理と請求] から、新しいコスト分析を作成します。</li><li><span class='opt-label'>D.</span> [コストの管理と請求] から、予算の設定を変更します。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. Runbook タイプのアクション グループを作成し、アクションとして [Stop VM] (VM の停止) を選択します。 ／ D. [コストの管理と請求] から、予算の設定を変更します。<div class='note'><strong>解説：</strong><br>リソース グループのリソースに関連付けられている予算を編集するには、[コストの管<br>理と請求]、[予算] の順に移動する必要があります。 また、Runbook の種<br>類の新しいアクション グループを作成し、アクションとして [VM の停止] を選<br>択する必要があります。 コスト分析では、仮想マシンの実行は停止されず、VM のス<br>ケールアップ アクション グループは必要ありません。 Tutorial - Az<br>ure予算の作成と管理 - Microsoft Cost Management<br>|Microsoft Learn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">複数選択</span> #49</div>
+          <div class="q">49. 複数の管理グループとAzureサブスクリプションがあります。 リソースが誤って削<br>除されないようにする必要があります。 削除ロックを適用できる 3 つのリソースの<br>種類はどれですか? 正しい解答はそれぞれ完全な解決策を示します。</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 管理グループ</li><li><span class='opt-label'>B.</span> リソース グループ</li><li><span class='opt-label'>C.</span> ストレージ アカウント データ</li><li><span class='opt-label'>D.</span> サブスクリプション</li><li><span class='opt-label'>E.</span> 仮想マシン</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. リソース グループ ／ D. サブスクリプション ／ E. 仮想マシン<div class='note'><strong>解説：</strong><br>削除ロックを使用して、仮想マシン、サブスクリプション、リソース グループの削除を<br>ブロックできます。 管理グループおよびストレージ アカウント データに対して削除<br>ロックを使用することはできません。 ロックでAzureリソースを保護する - A<br>zure Resource Manager |Microsoft Learn</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #50</div>
+          <div class="q">50. 25 台の仮想マシンを含むAzure サブスクリプションがある。 レポートの目的<br>で、各仮想マシンが特定の部門に関連付けられるようにする必要があります。 何を使用<br>する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 管理単位</li><li><span class='opt-label'>B.</span> 管理グループ</li><li><span class='opt-label'>C.</span> ストレージ アカウント</li><li><span class='opt-label'>D.</span> タグ</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>D. タグ<div class='note'><strong>解説：</strong><br>タグは、Azure リソースに適用できるメタデータ要素です。 タグは、仮想マシン<br>などのリソースを追跡したり、課金とレポートの目的で各リソースを部門に関連付けたり<br>するために使用できます。 管理単位は、管理ロールを委任してMicrosoft E<br>ntraの特定の部分を管理するために使用されるコンテナーです。 管理単位には、A<br>zure仮想マシンを含めることはできません。 管理グループは、複数のAzure<br>サブスクリプション間でアクセス、ポリシー、コンプライアンスを管理するために使用で<br>きるコンテナーです。 Azure Storage アカウントには、BLOB、ファ<br>イル共有、キュー、テーブル、ディスクなどのAzure Storageデータ オブ<br>ジェクトが含まれます。 ストレージ アカウントに仮想マシンを含めることはできませ<br>ん。 論理組織のリソース、リソース グループ、サブスクリプションのタグ付け -<br>Azure Resource Manager |Microsoft Learn<br>Azure仮想マシンへの導入</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #51</div>
+          <div class="q">51. RG1 という名前のリソース グループを含むAzure サブスクリプションがある。<br>Azure仮想マシン用の Azure Resource Manager (ARM) テンプレートがあります。<br>テンプレートを使用して RG1 に仮想マシンをプロビジョニングするために、<br>PowerShell を使用する必要があります。<br>どの PowerShell コマンドレットを実行する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> New-AzManagementGroupDeployment</li><li><span class='opt-label'>B.</span> New-AzResourceGroupDeployment</li><li><span class='opt-label'>C.</span> New-AzSubscriptionDeployment</li><li><span class='opt-label'>D.</span> New-AzVM</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. New-AzResourceGroupDeployment<div class='note'><strong>解説：</strong><br>仮想マシンはリソース グループにデプロイされるため、<br>New-AzResourceGroupDeployment コマンドレットを実行する必要があります。<br>仮想マシンはサブスクリプションまたは管理グループに直接デプロイできるため、<br>New-AzManagementGroupDeployment と New-AzSubscriptionDeployment は使用できません。<br>New-AzVM は、テンプレートを使用せずに、新しい仮想マシンをプロビジョニングするために使用できます。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #52</div>
+          <div class="q">52. あなたは、Best For You Organics社のAzure管理者です。<br>この会社は、リソースのデプロイに ARM テンプレートを<br>使用しています。<br>ARM テンプレートのデプロイ中に、インライン パラメーター<br>として配列を渡す必要があります。<br>どうすればよいでしょうか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 配列値を含むようにテンプレートを変更する。</li><li><span class='opt-label'>B.</span> &quot;--template-file&quot; スイッチを使用して配列値を渡す。</li><li><span class='opt-label'>C.</span> デプロイ コマンドの --parameters スイッチで配列値を指定する。</li><li><span class='opt-label'>D.</span> 配列値を含む個別のパラメーター ファイルを作成する。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. デプロイ コマンドの --parameters スイッチで配列値を指定する。<div class='note'><strong>解説：</strong><br>ローカル テンプレートのデプロイ時にインライン パラメーターとして<br>配列を渡すには、デプロイ コマンドの --parameters スイッチで<br>配列値を指定する必要があります。 その他の選択肢は、<br>インライン パラメーターとして配列を渡すための正しいメソッドではありません。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #53</div>
+          <div class="q">53. Windows Serverを実行する VM1 と VM2 という名前の 2 つのAzure仮想マシンがあります。<br>VM1 には、バックアップ ファイルを格納する単一のデータ ディスクがあります。<br>このデータ ディスクを VM1 から VM2 にできるだけ早く移動する必要があります。<br>最初に何をする必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> VM１ からデータ ディスクをデタッチします。</li><li><span class='opt-label'>B.</span> VM1 を再起動します。</li><li><span class='opt-label'>C.</span> VM1 を停止します。</li><li><span class='opt-label'>D.</span> VM2 を停止します。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. VM１ からデータ ディスクをデタッチします。<div class='note'><strong>解説：</strong><br>実行中の仮想マシンからディスクをデタッチできます (ホット除去)。<br>VM2 を停止したり、VM1 を再起動したりする必要はありません。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #54</div>
+          <div class="q">54. Subnet1 と Subnet2 という名前の 2 つのサブネットを含む<br>Azure仮想ネットワークがあります。<br>VM1 という名前の仮想マシンが Subnet1 に接続されています。<br>VM1 はWindows Server実行されます。<br>VM1 が両方のサブネットに直接接続されるようにする必要があります。<br>最初に何をする必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> Azure ポータルから、ネットワーク インターフェイスを追加します。</li><li><span class='opt-label'>B.</span> Azure ポータルから IP グループを作成します。</li><li><span class='opt-label'>C.</span> Azure ポータルから、既存のネットワーク インターフェイスの IP 構成を変更します。</li><li><span class='opt-label'>D.</span> Windows Serverにサインインし、ネットワーク ブリッジを作成します。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. Azure ポータルから、ネットワーク インターフェイスを追加します。<div class='note'><strong>解説：</strong><br>仮想マシンをサブネットに接続するためにネットワーク インターフェイスが<br>使用されます。 VM1 は Subnet1 に接続されているため、VM1 には Subnet1 に<br>接続されているネットワーク インターフェイスが既にアタッチされています。<br>VM1 を Subnet2 に直接接続するには、<br>Subnet2 に接続される新しいネットワーク インターフェイスを作成する必要があります。<br>次に、その新しいネットワーク インターフェイスを VM1 にアタッチする必要があります。<br>IP グループは、静的 IP アドレス、範囲、サブネットのユーザー定義コレクションです。<br>ネットワーク ブリッジを使用すると、Windows内の複数の既存のネットワーク接続を<br>一緒に接続できます。 既存のネットワーク インターフェイスの IP 構成を変更すると、<br>VM1 は Subnet2 に接続されますが、Subnet1 には接続されません。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #55</div>
+          <div class="q">55. Azure仮想マシンがある。<br>この仮想マシンが物理インフラストラクチャの<br>基本メンテナンス アクティビティの影響を受けるという通知を受け取りました。<br>サービスの中断を回避するために、仮想マシンを別のホストに<br>移動する必要があります。<br>どうすればよいでしょうか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> Azure ポリシーを適用します。</li><li><span class='opt-label'>B.</span> Azure タグを適用します。</li><li><span class='opt-label'>C.</span> 仮想マシンを別のAzure サブスクリプションに移動します。</li><li><span class='opt-label'>D.</span> 仮想マシンを再デプロイします。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>D. 仮想マシンを再デプロイします。<div class='note'><strong>解説：</strong><br>仮想マシンを再デプロイする必要があります。これにより、<br>仮想マシンを別のホストに移動できます。 Azureは仮想マシンを<br>シャットダウンし、Azure インフラストラクチャ内の新しいノードに仮想マシンを移動します。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #56</div>
+          <div class="q">56. container1 という名前の Docker コンテナー イメージを<br>含むAzure サブスクリプションがある。<br>WebApp1 という名前の新しいAzure App Service Web アプリを<br>作成する予定です。<br>WebApp1 で container1 を使用できるようにする必要があります。<br>構成する必要がある WebApp1 の設定はどれですか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 継続的デプロイメント</li><li><span class='opt-label'>B.</span> 料金プラン</li><li><span class='opt-label'>C.</span> 公開</li><li><span class='opt-label'>D.</span> ランタイム スタック</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. 公開<div class='note'><strong>解説：</strong><br>Docker コンテナーを Azure Web サービスとして実行する場合は、<br>[発行] オプションを構成し、[Docker コンテナー] を選択する必要があります。<br>ランタイム スタックにより、Web アプリに使用するスタックを指定します。<br>Docker コンテナーを Web アプリとしてデプロイする場合、<br>ランタイム スタックのオプションは使用できません。<br>価格プランにより、Web アプリの場所、機能、コストが指定されます。<br>継続的デプロイは、ソフトウェア リリース向けの戦略です。<br>Docker コンテナーを Azure Web アプリとして発行する場合、<br>このオプションは使用できません。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">複数選択</span> #57</div>
+          <div class="q">57. Web アプリを含む Basic Azure App Service プランがある。<br>CPU 使用率が 80% を超えたときに 15 分間、Web アプリが<br>自動的にスケーリングできることを確認する必要があります。<br>実行する必要がある 2 つのアクションはどれですか?<br>各正しい回答が、解答の一部を成します。</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> デプロイ スロットを構成します。</li><li><span class='opt-label'>B.</span> メトリックに基づいてスケーリングするスケーリング条件を構成し、ルールを追加します。</li><li><span class='opt-label'>C.</span> インスタンス数に基づいてスケーリングするスケーリング条件を構成し、インスタンス数を設定します。</li><li><span class='opt-label'>D.</span> App Service プランをスケールアウトします。</li><li><span class='opt-label'>E.</span> App Service プランをスケール アップします。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. メトリックに基づいてスケーリングするスケーリング条件を構成し、ルールを追加します。 ／ E. App Service プランをスケール アップします。<div class='note'><strong>解説：</strong><br>Basic App Service プランは自動スケーリングをサポートしていません。<br>自動スケーリングをサポートするには、プランを Premium (またはそれ以上) に<br>スケールアップする必要があります。 その後、メトリック (CPU) に<br>基づいてスケーリング条件を構成する必要があります。<br>これは、App Service Web アプリのスケーリング (スケールアウト) を自動的にトリガーします。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #58</div>
+          <div class="q">58. Windowsで実行されるAzure App Service Web アプリを作成する必要が<br>あります。 この Web アプリには、5 つのインスタンスへのスケーリング、<br>45 GB のストレージ、およびカスタム ドメイン名が必要です。<br>このソリューションでは、コストを最小限に抑える必要があります。<br>どの App Service プランを使用する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> Basic</li><li><span class='opt-label'>B.</span> Free</li><li><span class='opt-label'>C.</span> Premium</li><li><span class='opt-label'>D.</span> Standard</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>D. Standard<div class='note'><strong>解説：</strong><br>Standard サービス プランでは、無制限の Web アプリ、<br>最大 50 GB のディスク領域、最大 10 個のインスタンスをホスティングできます。<br>プランのコストは約 $0.10/時間です。<br>Free プランでは、アプリをホスティングするための 1 GB の<br>ディスク サイズと 0 個のインスタンスのみが提供されます。<br>Premium プランでは、250 GB のディスク領域と最大 30 インスタンスが提供され、<br>約 $0.20/時間のコストがかかります。<br>Basic プランでは、10 GB のディスク領域と最大 3 つの仮想マシンが提供されます。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #59</div>
+          <div class="q">59. VNet1 という名前の仮想ネットワークと VM1 という名前の<br>仮想マシンを含むAzure サブスクリプションがあります。<br>VM1 には内部ネットワークからのみアクセスできます。<br>外部の請負業者が VM1 にアクセスする必要があります。<br>このソリューションでは、管理作業を最小限に抑える必要があります。<br>何を構成する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> パブリック IP アドレス</li><li><span class='opt-label'>B.</span> 2 番目のプライベート IP アドレス</li><li><span class='opt-label'>C.</span> 拠点間 (S2S) VPN</li><li><span class='opt-label'>D.</span> Azure Firewall</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. パブリック IP アドレス<div class='note'><strong>解説：</strong><br>仮想マシンを外部ユーザーと共有するには、<br>仮想マシンにパブリック IP アドレスを追加する必要があります。<br>この場合、追加の IP アドレスまたはファイアウォール構成は役に立ちません。<br>サイト間 VPN の構成には、最小限の管理作業はありません。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #60</div>
+          <div class="q">60. Sub1 と Sub2 という名前の 2 つのAzure サブスクリプションがあります。<br>Sub1 には、VNet1 という名前の仮想ネットワークと VPN ゲートウェイが<br>含まれています。 Sub2 には、VNet2 という名前の仮想ネットワークが<br>含まれています。Windows実行され、ポイント対サイト (P2S) VPN クライアントが<br>インストールされている Device1 という名前のオンプレミス デバイスがある。<br>VNet1 と VNet2 の間でネットワーク ピアリングを構成します。<br>VPN 接続が確立されたときに Device1 が<br>VNet2 にアクセスできるようにする必要があります。<br>どうすればよいでしょうか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> Sub2 にプライベート エンドポイントを作成します。</li><li><span class='opt-label'>B.</span> Azure Front Doorを Sub2 にデプロイします。</li><li><span class='opt-label'>C.</span> P2S VPN クライアントを Device1 にダウンロードして再インストールします。</li><li><span class='opt-label'>D.</span> Device1 で New-SelfSignedCertificate コマンドレットを実行します。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. P2S VPN クライアントを Device1 にダウンロードして再インストールします。<div class='note'><strong>解説：</strong><br>新しいルートがクライアントに確実にダウンロードされるように、<br>仮想ネットワーク ピアリングが正常に構成された後で、<br>もう一度ポイント対サイト (P2S) VPN クライアントを<br>ダウンロードして再インストールする必要があります。<br>プライベート エンドポイントとAzure Front Doorは、VNet1 から VNet2 に<br>アクセスするために必要でも使用されることもありません。<br>P2S VPN クライアントをインストールするときに Device1 には<br>デジタル証明書が既に存在するため、新しい証明書を手動で作成する必要はありません。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">複数選択</span> #61</div>
+          <div class="q">61. ネットワーク セキュリティ グループ (NSG) を含むAzure サブスクリプションがある。<br>NSG に関連付けることができる 2 つのリソースはどれですか?<br>正しい解答はそれぞれ完全な解決策を示します。</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 仮想ネットワーク</li><li><span class='opt-label'>B.</span> 仮想マシン</li><li><span class='opt-label'>C.</span> ネットワーク インターフェイス</li><li><span class='opt-label'>D.</span> サブネット</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. ネットワーク インターフェイス ／ D. サブネット<div class='note'><strong>解説：</strong><br>ネットワーク インターフェイスに割り当てられるネットワーク<br>セキュリティ グループ (NSG) を使用できます。<br>NSG は、サブネットまたはそのサブネット内の個々の<br>仮想マシン インスタンスに関連付けることができます。<br>NSG がサブネットに関連付けられている場合、そのサブネット内の<br>すべての仮想マシン インスタンスにアクセス制御リスト (ACL) の規則が<br>適用されます。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #62</div>
+          <div class="q">62. RG1 と RG2 という名前の 2 つのリソース グループを含むAzure サブスクリプションがあります。<br>RG1 には、次のリソースが含まれています。<br>・米国東部 Azure リージョンにある VNet1 という名前の仮想ネットワーク<br>・米国西部Azure リージョンにある NSG1 という名前のネットワーク セキュリティ グループ (NSG)<br>RG2 には、次のリソースが含まれています。<br>・米国東部 Azure リージョンにある VNet2 という名前の仮想ネットワーク<br>・米国西部 Azure リージョンにある VNet3 という名前の仮想ネットワーク<br>NSG1 を関連付ける必要があります。<br>どのサブネットに NSG1 を関連付けることができますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> すべての仮想ネットワークのサブネット</li><li><span class='opt-label'>B.</span> VNet1 のサブネットのみ</li><li><span class='opt-label'>C.</span> VNet1 と VNet2 のサブネット</li><li><span class='opt-label'>D.</span> VNet3 のサブネットのみ</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>D. VNet3 のサブネットのみ<div class='note'><strong>解説：</strong><br>NSG は、NSG と同じリージョン内の仮想ネットワークのサブネットに<br>割り当てることができ、NSG1 は米国西部リージョンにあります。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">複数選択</span> #63</div>
+          <div class="q">63. NSG1 という名前のネットワーク セキュリティ グループ (NSG) を<br>含むAzure サブスクリプションがある。<br>次の種類のトラフィックを許可するように NSG1 を構成する予定です。<br>リモートデスクトップ管理<br>セキュリティで保護された HTTPS<br>NSG1 で許可する必要がある 2 つのポートはどれですか?<br>各正しい回答が、解答の一部を成します。</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 80</li><li><span class='opt-label'>B.</span> 25</li><li><span class='opt-label'>C.</span> 443</li><li><span class='opt-label'>D.</span> 587</li><li><span class='opt-label'>E.</span> 3389</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. 443 ／ E. 3389<div class='note'><strong>解説：</strong><br>セキュリティで保護された HTTPS トラフィックのポート 443、リモート<br>デスクトップ用のポート 3389、認証された SMTP リレーを使用して送信メールを<br>送信する 587 を開く必要があります。<br>ポート 80 は、セキュリティで保護されていないトラフィックに使用されます。<br>ポート 25 は、メール トラフィックで使用されます。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #64</div>
+          <div class="q">64. contoso.com という名前のAzure DNS ゾーンを含むAzure サブスクリプションがある。<br>test.contoso.com という名前の新しいサブドメインを追加します。<br>test.contoso.com は別の DNS サーバーに委任する予定です。<br>ドメインの委任をどのように構成するべきですか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> test.contoso.com の A レコードを追加します。</li><li><span class='opt-label'>B.</span> contoso.com ゾーンに test という名前の NS レコード セットを追加します。</li><li><span class='opt-label'>C.</span> test.contoso.com の SOA レコードを作成します。</li><li><span class='opt-label'>D.</span> contoso.com の A レコードを編集します。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. contoso.com ゾーンに test という名前の NS レコード セットを追加します。<div class='note'><strong>解説：</strong><br>contoso.com ゾーンに test という名前の DNS NS レコード セットを<br>作成する必要があります。 NS ゾーンは、contoso.com という名前の<br>ゾーンの頂点に作成する必要があります。<br>test.contoso.com に SOA レコード セットを作成する必要はありません。<br>contoso.com でのみ作成する必要があります。<br>DNS A レコードを作成または変更する必要はありません。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #65</div>
+          <div class="q">65. VNet1 という名前のAzure仮想ネットワークがある。<br>contoso.com という名前のAzure プライベート DNS ゾーンを作成します。<br>VNet1 上の仮想マシンが contoso.com プライベート DNS ゾーンに<br>登録されるようにする必要があります。<br>どうすればよいでしょうか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> contoso.com に仮想ネットワーク リンクを追加します。</li><li><span class='opt-label'>B.</span> Azure DNS プライベート リゾルバーを VNet1 に追加します。</li><li><span class='opt-label'>C.</span> カスタム DNS サーバーを使用するように各仮想マシンを構成します。</li><li><span class='opt-label'>D.</span> カスタム DNS サーバーを使用するように VNet1 を構成します。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. contoso.com に仮想ネットワーク リンクを追加します。<div class='note'><strong>解説：</strong><br>仮想ネットワークをプライベート DNS ゾーンに関連付けるには、<br>仮想ネットワーク リンクを作成して、そのゾーンに仮想ネットワークを追加します。<br>Azure DNSプライベート リゾルバーは、オンプレミス環境とAzure DNSの間で<br>DNS クエリをプロキシするために使用されます。<br>カスタム DNS サーバーは、仮想マシンまたはアプライアンスとして<br>DNS サーバーをデプロイする場合に機能しますが、<br>この構成はプライベート DNS ゾーンでは機能しません。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #66</div>
+          <div class="q">66. Azure サブスクリプションがあり、storage1 という名前の<br>ストレージ アカウントが含まれており、contoso.com という名前の<br>Microsoft Entra テナントにリンクされています。<br>storage1 への ID ベースのアクセスを提供する予定です。<br>ID ベースのアクセスを使用するように構成できる storage1 の<br>データ サービスはどれですか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> コンテナー</li><li><span class='opt-label'>B.</span> ファイル共有</li><li><span class='opt-label'>C.</span> キュー</li><li><span class='opt-label'>D.</span> テーブル</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. ファイル共有<div class='note'><strong>解説：</strong><br>ファイル共有は、Microsoft Entra Kerberos を使用して、<br>データ ストレージへの ID ベースのアクセスを<br>提供するように構成できます。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">複数選択</span> #67</div>
+          <div class="q">67. storage1 と storage2 という名前の 2 つの Premium ブロック BLOB Azure Storage<br>アカウントがあります。<br>storage1 から storage2 へのオブジェクト レプリケーションを構成する必要が<br>あります。<br>オブジェクト レプリケーションを構成する前に、どの 3 つの機能を<br>有効にする必要がありますか? 各正しい回答が、解答の一部を成します。</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> ストレージ1のBLOBバージョン管理</li><li><span class='opt-label'>B.</span> storage2 の BLOB バージョン管理</li><li><span class='opt-label'>C.</span> storage1 の変更フィード</li><li><span class='opt-label'>D.</span> ストレージ2の変更フィード</li><li><span class='opt-label'>E.</span> storage1 のコンテナーのポイントインタイム リストア</li><li><span class='opt-label'>F.</span> storage2でのコンテナーのポイントインタイム リストア</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. ストレージ1のBLOBバージョン管理 ／ B. storage2 の BLOB バージョン管理 ／ C. storage1 の変更フィード<div class='note'><strong>解説：</strong><br>オブジェクト レプリケーションを使用して、ストレージ アカウント間で<br>BLOB をレプリケートできます。 オブジェクト レプリケーションを<br>構成する前に、両方のストレージ アカウントの BLOB バージョン管理を<br>有効にし、ソース アカウントの変更フィードを有効にする必要があります。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #68</div>
+          <div class="q">68. ある会社では、アクセス頻度は低いが、必要に応じて高速に取得する必要が<br>ある大量の非構造化データを格納するために、Azure Blob Storageを使用しています。<br>あなたは、データ取得のパフォーマンスが損なわれるのを防ぎながら、<br>ストレージ コストを最小限に抑える必要があります。<br>どうすればよいでしょうか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> Azure Blob Storage アカウントのアクセス層を Cold に構成します。</li><li><span class='opt-label'>B.</span> Azure Blob Storage アカウントのアクセス層をホットに構成します。</li><li><span class='opt-label'>C.</span> Azure Storage アカウント オブジェクトのレプリケーションを有効にします。</li><li><span class='opt-label'>D.</span> Azure Blob Storage アカウントのアクセス層をクールに構成します。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. Azure Blob Storage アカウントのアクセス層を Cold に構成します。<div class='note'><strong>解説：</strong><br>コールド アクセス層は、アクセス頻度の低い大量のデータを格納する場合に<br>費用効果が高くなります。 ホット アクセス層は、コストが高く、<br>頻繁にアクセスされるデータ用に最適化されています。<br>オブジェクト レプリケーションは、コストの最適化に関係するものではなく、<br>データの可用性と冗長性に関係するものです。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #69</div>
+          <div class="q">69. storage1 という名前のAzure Storage アカウントがあります。<br>storage1 に長期的なバックアップを格納する予定です。<br>このソリューションでは、コストを最小限に抑える必要があります。<br>どのストレージ層をバックアップに使用する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> アーカイブ</li><li><span class='opt-label'>B.</span> 寒い</li><li><span class='opt-label'>C.</span> かっこいい</li><li><span class='opt-label'>D.</span> 熱い</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. アーカイブ<div class='note'><strong>解説：</strong><br>アーカイブ層は、オフラインでめったにアクセスされず、<br>レイテンシー要件が柔軟なデータを保存するために最適化された層です。<br>アーカイブ アクセス層のデータは、最低 180 日間は保存する必要があります。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #70</div>
+          <div class="q">70. 次の仮想ネットワークを含むAzure サブスクリプションを<br>プロビジョニングする予定です。<br>・2 つのサブネットを持つ米国東部Azure リージョンの VNet1<br>・4 つのサブネットを持つ米国東部リージョンの VNet2<br>・西ヨーロッパの Azure リージョン内の VNet3 には、4 つのサブネットがあります。<br>・2 つのサブネットを持つ西ヨーロッパ リージョンの VNet4<br>デプロイの一部としてプロビジョニングされる<br>Azure Network Watcherインスタンスはいくつですか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 1</li><li><span class='opt-label'>B.</span> 2</li><li><span class='opt-label'>C.</span> 4</li><li><span class='opt-label'>D.</span> 12</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. 2<div class='note'><strong>解説：</strong><br>Azure Network Watcherは、ネットワーク シナリオ レベルで、<br>Azureとの間で条件を監視および診断できるリージョン サービスです。<br>サブスクリプションで仮想ネットワークを作成または更新すると、<br>Network Watcherは仮想ネットワークのリージョンで自動的に有効になります。<br>Network Watcherを自動的に有効にしても、<br>リソースや関連する料金に影響はありません。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #71</div>
+          <div class="q">71. 仮想マシン、仮想ネットワーク、アプリケーション ゲートウェイ、<br>ロード バランサーを含むAzure サブスクリプションがある。<br>リソースのネットワーク正常性を監視する必要があります。<br>どのAzure サービスを使用する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> Azure Monitor</li><li><span class='opt-label'>B.</span> Azure Network Watcher</li><li><span class='opt-label'>C.</span> Azure Resource Manager</li><li><span class='opt-label'>D.</span> ネットワーク セキュリティ グループ (NSG)</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. Azure Network Watcher<div class='note'><strong>解説：</strong><br>Azure Network Watcherには、Azure仮想ネットワーク上のリソースの<br>監視、診断、メトリックの表示、ログの有効化または無効化を行うツールが<br>用意されています。 Azure Resource Managerは、Azureのデプロイと管理サービスです。<br>ネットワーク セキュリティ グループ (NSG) は、監視ではなく、<br>セキュリティにのみ使用されます。 Azure Monitorは、LOG ANALYTICSに<br>ログ データを送信するために HTTP データ コレクター API に使用されます。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #72</div>
+          <div class="q">72. App1 という名前のサード パーティ製アプリケーションをホストする<br>Azure仮想マシンがある。<br>ユーザーから、アプリケーションを使用するときにパフォーマンスの問題が<br>発生することが報告されています。<br>パフォーマンスの問題の根本原因を見つける必要があります。<br>何を使用する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> アクティビティ ログ</li><li><span class='opt-label'>B.</span> Azure Advisor</li><li><span class='opt-label'>C.</span> Azure コスト</li><li><span class='opt-label'>D.</span> Azure Monitor</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>D. Azure Monitor<div class='note'><strong>解説：</strong><br>Azure Monitorは、タイムスタンプ付きデータの分析用に最適化された<br>時系列データベースにメトリックを格納します。<br>アクティビティ ログを使用すると、ユーザーが気づく前に積極的に問題を<br>検出して対処できます。 Azure Advisorは、構成と使用状況のメトリックを<br>分析しますが、時間経過データは提供しません。<br>Azureコストは、全体的なAzure支出の最適化と削減にのみ役立ちます。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #73</div>
+          <div class="q">73. Linux を実行するAzure仮想マシンがある。 この仮想マシンは、<br>JSON 形式でログ データを出力するカスタム アプリケーションを<br>ホスティングしています。<br>ログ分析ワークスペースでログを収集するためのソリューションを<br>提案する必要があります。<br>レコメンデーションには何を含める必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> Azure VMAccess 拡張機能</li><li><span class='opt-label'>B.</span> カスタム スクリプト拡張機能バージョン 2 拡張機能</li><li><span class='opt-label'>C.</span> Linux 用 DSC 拡張機能</li><li><span class='opt-label'>D.</span> Linux 用のAzure Monitor エージェント</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>D. Linux 用のAzure Monitor エージェント<div class='note'><strong>解説：</strong><br>Linux 仮想マシンから JSON 出力を収集するソリューションの一部として、<br>Linux 用の Log Analytics エージェントを使用できます。<br>Azureカスタム スクリプト拡張機能は、展開後の構成、ソフトウェアの<br>インストール、またはその他の構成または管理タスクに使用されます。<br>Desired State Configuration (DSC) は、構成をコードとして使用して<br>IT および開発インフラストラクチャを管理するために使用できる管理プラットフォームです。<br>Azure VMAccess 拡張機能は KVM スイッチとして機能し、<br>コンソールにアクセスして Linux へのアクセスをリセットしたり、<br>ディスク レベルのメンテナンスを実行したりできます。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #74</div>
+          <div class="q">74. Azureに 100 台の仮想マシンがデプロイされています。<br>仮想マシンの CPU とメモリの使用率に対して構成されたAzure Monitorアラートがあります。<br>Azure Monitorアラートを開き、仮想マシンの 50 個の閉じたアラートを検出します。<br>アラートの状態が [終了] になる理由は何ですか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 管理者がアラートの状態を手動で変更しました。</li><li><span class='opt-label'>B.</span> アラートは 60 日より前のものです。</li><li><span class='opt-label'>C.</span> アラート ルールに、アラートの条件を修復するアクション グループが含まれています。</li><li><span class='opt-label'>D.</span> アラートの原因となった条件が存在しなくなりました。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. 管理者がアラートの状態を手動で変更しました。<div class='note'><strong>解説：</strong><br>アラートの状態はユーザーによって手動で設定され、<br>その背後に自動化されたロジックはありません。<br>アラートの状態は、[新規]、[確認済み]、または [終了] のいずれかになります。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">複数選択</span> #75</div>
+          <div class="q">75. VM1 と VM2 という名前の 2 つの仮想マシンを含むAzure サブスクリプションがあります。<br>VM1 と VM2 は、同じバックアップ ポリシーを使用して、Vault1 という名前の<br>Recovery Services コンテナーにバックアップされます。<br>会社では、追加の仮想マシンと Recovery Services コンテナーを作成する予定です。<br>このプロセス中、Vault1 は使用停止になります。<br>Vault1 を削除する必要があります。<br>Vault1 を削除する前に実行する必要がある 3 つのアクションはどれですか?<br>各正しい回答が、解答の一部を成します。</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> VM1 と VM2 を削除します。</li><li><span class='opt-label'>B.</span> 論理的な削除機能を無効にし、すべてのデータを削除します。</li><li><span class='opt-label'>C.</span> Vault1 で読み取りロックを有効にします。</li><li><span class='opt-label'>D.</span> ソフト削除状態のすべての項目を完全に削除します。</li><li><span class='opt-label'>E.</span> VM1 と VM2 のバックアップを停止します。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. 論理的な削除機能を無効にし、すべてのデータを削除します。 ／ D. ソフト削除状態のすべての項目を完全に削除します。 ／ E. VM1 と VM2 のバックアップを停止します。<div class='note'><strong>解説：</strong><br>新しいポリシーへの移行を準備できるように、バックアップを停止する必要があります。<br>ソフト削除機能は既定で有効になっているため、無効にする必要があります。<br>論理的な削除状態にあるすべての項目を削除する必要があります。<br>仮想マシンを削除する必要はありません。 コンテナーとバックアップを<br>削除せずにポリシーを削除することはできません。<br>また、新しいポリシーは必要ありません。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #76</div>
+          <div class="q">76. contoso.com という名前のMicrosoft Entra テナントにリンクされている<br>Azure サブスクリプションがある。<br>contoso.com のすべてのユーザーは現在、B2B コラボレーションに外部ユーザーを<br>招待できます。<br>ゲスト招待元、ユーザー管理者、全体管理者の各ロールのメンバーのみが<br>ゲスト ユーザーを招待できるようにする必要があります。<br>何を構成する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> アクセスレビュー</li><li><span class='opt-label'>B.</span> 条件付きアクセス</li><li><span class='opt-label'>C.</span> クロステナント アクセス設定</li><li><span class='opt-label'>D.</span> 外部コラボレーションの設定</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>D. 外部コラボレーションの設定<div class='note'><strong>解説：</strong><br>外部コラボレーション設定を使用すると、組織内のどのロールが、<br>B2B コラボレーションのために外部ユーザーを招待できるかを指定できます。<br>これらの設定には、特定のドメインを許可またはブロックするためのオプションや、<br>Microsoft Entra ディレクトリで表示できる外部ゲスト ユーザーを<br>制限するためのオプションも含まれます。<br>条件付きアクセスを使用すると、ルールを適用して認証を強化したり、<br>不明な場所からのリソースへのアクセスをブロックしたりできます。<br>テナント間アクセス設定は、特定のMicrosoft Entra組織とのコラボレーションを<br>構成するために使用されます。<br>ゲスト ユーザーを招待できるユーザーを制御するためにアクセス レビューは<br>使用されません。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #77</div>
+          <div class="q">77. Azure サブスクリプションがある。<br>PowerShell から、ユーザーに対して Get-MgUser コマンドレットを実行し、<br>次の詳細を受け取ります。<br>・Id: 8755b347-3545-3876-3987-999999999999<br>・DisplayName: Ben Smith<br>・Mail: bsmith@contoso.com<br>・UserPrincipalName: bsmith_contoso.com#EXT#@fabrikam.com<br>コマンドレットの出力に基づいて、どのステートメントがユーザーを<br>正確に記述していますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> ユーザー アカウントが無効になります。</li><li><span class='opt-label'>B.</span> ユーザーはテナント内のゲストです。</li><li><span class='opt-label'>C.</span> ユーザーには管理ロールが割り当てられます。</li><li><span class='opt-label'>D.</span> ユーザーが削除されます。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. ユーザーはテナント内のゲストです。<div class='note'><strong>解説：</strong><br>ゲスト ユーザーの場合、ユーザー プリンシパル名 (UPN) には、<br>ゲスト ユーザー (bsmith_contoso.com) の電子メールの後に #EXT# が<br>続き、テナントのドメイン名 (@fabrikam.com) が続きます。<br>通常のMicrosoft Entra ユーザーは、user@fabrikam.com 形式で表示されます。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #78</div>
+          <div class="q">78. User1 という名前のユーザーを含むMicrosoft Entra テナントがある。<br>User1 が外部ユーザーをテナントに招待できることを確認する必要があります。<br>解答では、最小限の特権の原則に従う必要があります。<br>どのロールを User1 に割り当てる必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> グローバル管理者</li><li><span class='opt-label'>B.</span> グループ管理者</li><li><span class='opt-label'>C.</span> ゲスト招待者</li><li><span class='opt-label'>D.</span> セキュリティ管理者</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. ゲスト招待者<div class='note'><strong>解説：</strong><br>適切な解決策は、ゲスト招待元ロールを割り当てることです。<br>これは、最小限の特権の原則に従って、外部ユーザーを<br>Microsoft Entra テナントに招待する特定の機能のみを付与するためです。<br>グローバル管理者ロールは、テナント全体の完全な制御を許可し、<br>要件をはるかに超えています。 グループ管理者ロールは、<br>外部ユーザーの招待ではなく、グループの管理を許可します。<br>セキュリティ管理者ロールは、セキュリティ設定とレポートを管理しますが、<br>ゲストの招待は有効にしません。 そのため、ゲスト招待元ロールは、<br>不要な権限を付与することなく、必要な正確なアクセス許可を提供します。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #79</div>
+          <div class="q">79. ローカル データセンターから移行された数百台の仮想マシンを<br>含むAzure サブスクリプションがあります。<br>あなたは使用率が低い仮想マシンを特定する必要があります。<br>どのAzure Advisor設定を使用する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> コスト</li><li><span class='opt-label'>B.</span> 高可用性</li><li><span class='opt-label'>C.</span> オペレーショナル エクセレンス</li><li><span class='opt-label'>D.</span> パフォーマンス</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. コスト<div class='note'><strong>解説：</strong><br>[コスト] ブレードを使用すると、全体的なAzure支出を最適化して削減できます。<br>これを使用して、使用率が低い仮想マシンを識別できます。<br>[パフォーマンス] ブレードでは、アプリケーションの速度を<br>向上させることができます。 高可用性はAzure Advisor経由では利用不可です。<br>オペレーショナル エクセレンスは、プロセスとワークフローの効率性、<br>リソースの管理性、デプロイに関するベスト プラクティスを<br>実現するのに役立ちます。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #80</div>
+          <div class="q">80. 200 台の仮想マシンを含むAzure サブスクリプションがある。<br>Azure Advisorを使用してコストに関する推奨事項を提供する予定です。<br>Advisorアラートが生成されるたびに、Azureのすべての管理者が通知を<br>受け取るようにする必要があります。 このソリューションでは、<br>管理作業を最小限に抑える必要があります。<br>ソリューションには何を含める必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> アクショングループ</li><li><span class='opt-label'>B.</span> アプリケーション セキュリティ グループ</li><li><span class='opt-label'>C.</span> Azure Automation アカウント</li><li><span class='opt-label'>D.</span> 容量予約グループ</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. アクショングループ<div class='note'><strong>解説：</strong><br>Azure Advisorがリソースの新しい推奨事項を検出するたびに、<br>イベントは Azure アクティビティ ログに格納されます。<br>これらのイベントのアラートは、Azure Advisorから設定できます。<br>サブスクリプションを選択し、必要に応じてリソース グループを選択して、<br>アラートを受信するリソースを指定できます。<br>また、通知を受けるすべてのユーザーを含むアクション グループを<br>作成する必要もあります。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #81</div>
+          <div class="q">81. RG1 という名前のリソース グループを含むAzure サブスクリプションがある。<br>RG1 には 10 個のリソースが含まれています。<br>リソースが誤って削除されないようにする必要があります。<br>リソースが含まれていない場合は、RG1 を削除できるようにする必要があります。<br>どうすればよいでしょうか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> Azure Cloud Shellから、New-AzureRmResourceGroup コマンドレットを実行します。</li><li><span class='opt-label'>B.</span> Azure Cloud Shellから、Set-AzResourceGroup コマンドレットを実行します。</li><li><span class='opt-label'>C.</span> Azure ポータルから RG1 にタグを追加します。</li><li><span class='opt-label'>D.</span> Azure ポータルから RG1 にロックを追加します。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>D. Azure ポータルから RG1 にロックを追加します。<div class='note'><strong>解説：</strong><br>適切な解決策は、Azure ポータルから RG1 のロックを構成することです。<br>削除ロックを使用すると、リソース グループ内のリソースが誤って<br>削除されるのを防ぎ、リソース グループ自体は空になったら削除できるためです。<br>New-AzureRmResourceGroup を使用して新しいリソース グループを<br>作成することは無関係であり、Set-AzResourceGroup を使用すると<br>プロパティが変更されますが、削除保護は適用されません。<br>Azure リソース グループの設定に &quot;handlers&quot; オプションは存在しません。<br>ロックは、リソース グループを必要に応じて削除する柔軟性を<br>維持しながら、誤って削除されないようにリソースを<br>保護するためのサポートされているメカニズムです。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #82</div>
+          <div class="q">82. VNet1 と VNet2 という名前の 2 つの仮想ネットワークを<br>含むAzure サブスクリプションがあります。<br>VNet1 と VNet2 の両方のリソースが両方のネットワーク間で<br>シームレスに通信できるようにする必要があります。<br>Azure ポータルから何を構成する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 接続されているデバイス</li><li><span class='opt-label'>B.</span> ファイアウォール</li><li><span class='opt-label'>C.</span> ピアリング</li><li><span class='opt-label'>D.</span> サービス エンドポイント</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. ピアリング<div class='note'><strong>解説：</strong><br>仮想ネットワーク ピアリングを使用して、仮想ネットワークを<br>相互に接続できます。 仮想ネットワークをピアリングすると、<br>両方の仮想ネットワークに存在するリソースが、<br>あたかも同じ仮想ネットワーク内に存在するリソースのように、<br>同じ待ち時間と帯域幅で相互に通信できます。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #83</div>
+          <div class="q">83. VNet1 という名前の仮想ネットワークを含む<br>Azure サブスクリプションがある。<br>暗号化された接続を使用して、オンプレミス リソースへの<br>VNet1 接続を有効にする予定です。<br>VNet1 に対して何を構成する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> プライベート エンドポイント接続</li><li><span class='opt-label'>B.</span> パブリック IP アドレス</li><li><span class='opt-label'>C.</span> 仮想ネットワーク ゲートウェイ</li><li><span class='opt-label'>D.</span> インターネット ルーティング</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. 仮想ネットワーク ゲートウェイ<div class='note'><strong>解説：</strong><br>VPN ゲートウェイは、仮想ネットワークとオンプレミスの場所の間で<br>パブリック接続を使って暗号化されたトラフィックを<br>送信する仮想ネットワーク ゲートウェイの一種です。<br>VPN ゲートウェイを使用して、Azure バックボーン経由で<br>仮想ネットワーク間でトラフィックを送信することもできます。<br>VPN Gateway の接続は複数のリソースの構成に依存し、<br>それぞれに構成可能な設定が含まれます。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #84</div>
+          <div class="q">84. NSG1 という名前のネットワーク セキュリティ グループ (NSG) に<br>割り当てられている VM1 という名前の仮想マシンがあります。<br>NSG1 には、次の送信セキュリティ規則があります。<br>Rule1:<br>・優先順位:900<br>・名前:BlockInternet<br>・ポート: 80<br>・プロトコル:TCP<br>・ソース:Any<br>・宛先: すべて<br>・アクション:ブロック<br>Rule2:<br>・優先度: 1000<br>・名前:AllowInternet<br>・ポート: 80<br>・プロトコル:TCP<br>・ソース:Any<br>・宛先: すべて<br>・アクション: 許可<br>ポート 80 での VM1 へのインターネット アクセスが<br>許可されていることを確認する必要があります。<br>どうすればよいでしょうか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> Rule2 のアクションを変更します。</li><li><span class='opt-label'>B.</span> Rule1 の名前を変更します。</li><li><span class='opt-label'>C.</span> Rule2 の優先度を変更します。</li><li><span class='opt-label'>D.</span> Rule2 内でソースを変更します。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. Rule2 の優先度を変更します。<div class='note'><strong>解説：</strong><br>Rule1 の方が優先度が高いため、アクションはブロックされます。<br>目標を達成するために、Rule2 の優先度を上げる、<br>Rule1 の優先度を下げる、または Rule1 のアクションを変更することができます。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #85</div>
+          <div class="q">85. NSG1、NSG2、NSG3 という名前の 3 つの<br>ネットワーク セキュリティ グループ (NSG) があります。<br>ポート 80 は NSG3 ではブロックされ、NSG1 と NSG2 では許可されています。<br>次の構成を持つ 4 つのAzure仮想マシンがあります。<br>VM1:<br>サブネット: Subnet1<br>ネットワーク カード:NIC1<br>NIC1 は NSG2 に関連付けられています。<br>VM2:<br>サブネット: Subnet1<br>ネットワーク カード:NIC2<br>NIC2 は NSG3 に関連付けられています。<br>VM3:<br>サブネット:Subnet3<br>ネットワーク カード:NIC3<br>NIC3 は NSG3 に関連付けられています。<br>VM4:<br>サブネット:Subnet2<br>次のサブネットがあります。<br>Subnet1 は NSG1 に関連付けられています。<br>Subnet2 は NSG3 に関連付けられています。<br>Subnet3 には NSG が関連付けられていません。<br>ポート 80 上でインターネット経由でアクセスできる仮想マシンはどれですか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> VM1</li><li><span class='opt-label'>B.</span> VM2</li><li><span class='opt-label'>C.</span> VM3</li><li><span class='opt-label'>D.</span> VM4</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. VM1<div class='note'><strong>解説：</strong><br>VM1 では、Subnet1 に割り当てられている NSG と<br>NIC1 カードの両方がポート 80 のトラフィックを許可しています。<br>VM2 では、NSG1 はトラフィックを許可していますが、<br>NSG3 はネットワーク インターフェイスのトラフィックをブロックします。<br>VM3 と VM4 では、NSG3 によってトラフィックがブロックされます。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">複数選択</span> #86</div>
+          <div class="q">86. RG1 という名前のリソース グループを含むAzure サブスクリプションがある。<br>次の種類のトラフィックに対して、NSG1 という名前の<br>ネットワーク セキュリティ グループ (NSG) を作成して構成する予定です。<br>リモートデスクトップ管理<br>HTTP<br>NSG1 は、複数の仮想ネットワークのサブネットで使用されます。<br>どの 2 つのコマンドレットを実行する必要がありますか?<br>各正しい回答が、解答の一部を成します。</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> Add-AzLoadBalancerFrontendIpConfig</li><li><span class='opt-label'>B.</span> Add-AzNetworkInterfaceTapConfig</li><li><span class='opt-label'>C.</span> New-AzNetworkSecurityGroup</li><li><span class='opt-label'>D.</span> New-AzNetworkSecurityRuleConfig</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>（解答欄なし）</div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">複数選択</span> #87</div>
+          <div class="q">87. RG1 という名前のリソース グループを含むAzure サブスクリプションがある。<br>次の種類のトラフィックに対して、NSG1 という名前の<br>ネットワーク セキュリティ グループ (NSG) を作成して構成する予定です。<br>リモートデスクトップ管理<br>HTTP<br>NSG1 は、複数の仮想ネットワークのサブネットで使用されます。<br>どの 2 つのコマンドレットを実行する必要がありますか?<br>各正しい回答が、解答の一部を成します。</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> Add-AzLoadBalancerFrontendIpConfig</li><li><span class='opt-label'>B.</span> Add-AzNetworkInterfaceTapConfig</li><li><span class='opt-label'>C.</span> New-AzNetworkSecurityGroup</li><li><span class='opt-label'>D.</span> New-AzNetworkSecurityRuleConfig</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. New-AzNetworkSecurityGroup ／ D. New-AzNetworkSecurityRuleConfig<div class='note'><strong>解説：</strong><br>New-AzNetworkSecurityRuleConfig を使用すると、規則を作成し、<br>種類、プロトコル、方向、ポート番号を指定できます。<br>New-AzNetworkSecurityGroup はネットワーク セキュリティ グループ (NSG) を<br>作成します。 - SecurityRules は、NSG で<br>作成するネットワーク セキュリティ規則オブジェクトの一覧を指定します。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">複数選択</span> #88</div>
+          <div class="q">88. パブリック Microsoft Load Balancerを使用してMicrosoft Azureに<br>Web アプリケーションをデプロイし、仮想マシン間でトラフィックを<br>分散しました。 ユーザーは断続的な接続の問題を報告します。<br>一貫性のあるアプリケーション アクセスのために、<br>接続の問題のトラブルシューティングを行う必要があります。<br>各正しい回答が、解答の一部を成します。</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> どのアクションを実行する必要がありますか? 2 つ選んでください。</li><li><span class='opt-label'>B.</span> ロード バランサーの分散モードをソース IP アフィニティに変更します。</li><li><span class='opt-label'>C.</span> ヘルスプローブの構成を確認します。</li><li><span class='opt-label'>D.</span> 仮想マシンのネットワーク セキュリティ グループ規則を確認します。</li><li><span class='opt-label'>E.</span> ロード バランサーとパブリック IP に一致する SKU を確認します。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. ヘルスプローブの構成を確認します。 ／ E. ロード バランサーとパブリック IP に一致する SKU を確認します。<div class='note'><strong>解説：</strong><br>正常性プローブの構成の確認は、非アクティブなプロー<br>ブまたは正しく構成されていないプローブが原因でトラ<br>フィックが異常なインスタンスにルーティングされ、接<br>続の問題が発生する可能性があるため、重要です。 ま<br>た、一致する SKU が一致しない場合は適切な操作が中<br>断され、接続の問題が発生する可能性があります。その<br>ため、ロード バランサーとパブリック IP の一致する<br>SKU の確認も不可欠です。 ネットワーク セキュリティ<br>グループの規則を確認することは関連性が高いように<br>見えるかもしれませんが、接続の問題の根本原因には対<br>処しません。 ロード バランサーの分散モードを変更す<br>ると、セッションの永続化が向上するように見えるかも<br>しれませんが、接続の問題の原因となっている基になる<br>構成の問題は解決されません。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #89</div>
+          <div class="q">89. 次のリソースを含むAzure サブスクリプションがありす。<br>・8 個の仮想ネットワーク<br>・24 個の仮想マシン<br>・16 個のストレージ アカウント<br>Azure リソースによって生成された診断データとテレメトリ デー<br>タを表示する機能を提供する監視ソリューションを実装する必要が<br>あります。<br>ソリューションには何を含める必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> Log Analytics ワークスペース</li><li><span class='opt-label'>B.</span> Azure Machine Learning ワークスペース</li><li><span class='opt-label'>C.</span> メトリクス ログ</li><li><span class='opt-label'>D.</span> リソース ログ</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. Log Analytics ワークスペース<div class='note'><strong>解説：</strong><br>Log Analytics ワークスペースは、Azure Monitorおよびその他のA<br>zure サービス (Microsoft SentinelやMicrosoft Defender for Cl<br>oudなど) からのログ データに固有の環境です。 各ワークスペー<br>スには専用のデータ リポジトリと構成があり、複数のサービスの<br>データを結合できます。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">複数選択</span> #90</div>
+          <div class="q">90. メトリック値とアクティビティ ログ イベントに基づいてAzureア<br>ラートを作成する必要があります。<br>このソリューションでは、次の要件を満たす必要があります。<br>・アラート通知が送信される回数に制限を設定する。<br>・アラートがトリガーされたときにAzure関数を呼び出します。<br>・アラートの重大度を「警告」に設定し、トリガーされたときに適<br>用されるように構成します。<br>作成する必要がある 2 つのリソースはどれですか? 各正しい回答</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> が、解答の一部を成します。</li><li><span class='opt-label'>B.</span> アクショングループ</li><li><span class='opt-label'>C.</span> アラートルール</li><li><span class='opt-label'>D.</span> 通知</li><li><span class='opt-label'>E.</span> セキュリティで保護された Webhook</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. アクショングループ ／ C. アラートルール<div class='note'><strong>解説：</strong><br>アクションを設定するアクション グループを作成し、エラーの重<br>大度を設定するアラート ルールを作成する必要があります。 通知<br>は電子メールを送信するためにのみ使用され、Webhook を呼び出す<br>必要はありません。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #91</div>
+          <div class="q">91. あなたは、Group1 という名前のグループを含む、contoso.com という名<br>前のMicrosoft Entraテナントを持っている。 Group1 には、次のユー<br>ザーが含まれています。<br>User1 ? 型: メンバー;オンプレミスからの同期: はい</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> User2 ? 型: メンバー;オンプレミスからの同期: いいえ</li><li><span class='opt-label'>B.</span> User3 ? 型: ゲスト;オンプレミスからの同期: いいえ</li><li><span class='opt-label'>C.</span> パスワード ライトバックは、Microsoft Entra Connect Sync で有効に</li><li><span class='opt-label'>D.</span> なっています。</li><li><span class='opt-label'>E.</span> Group1 のセルフサービス パスワード リセット (SSPR) を有効にします。</li><li><span class='opt-label'>F.</span> SSPR を使用できるユーザーを特定する必要があります。</li><li><span class='opt-label'>G.</span> どのユーザーを識別する必要がありますか?</li><li><span class='opt-label'>H.</span> User2 のみ</li><li><span class='opt-label'>I.</span> User1 と User2 のみ</li><li><span class='opt-label'>J.</span> User2 と User3 のみ</li><li><span class='opt-label'>K.</span> User1、User2、User3</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>I. User1 と User2 のみ<div class='note'><strong>解説：</strong><br>SSPR を使用する資格があるスコープ内のユーザーには、SSPR の登録が<br>必要です。 このシナリオでは、Group1 はスコープ内にあり、2 人のメ<br>ンバー ユーザー (User1 と User2) と 1 人のゲスト ユーザー (User3)<br>が含まれています。 パスワード ライトバックが有効になっているため、<br>同期されたメンバー (User1) は SSPR を使用してオンプレミス AD に変<br>更を書き戻すことができます。クラウド専用メンバー (User2) はEntra<br>IDでリセットできます。両方とも登録する必要があります。 ゲスト<br>ユーザー (User3) は、リソース テナントの SSPR ではサポートされて<br>いないため (ホーム テナントでパスワードを管理します)、ここで登録<br>する必要はありません。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">複数選択</span> #92</div>
+          <div class="q">92. 複数のユーザーと管理者を含むAzure サブスクリプションがある。<br>次の JSON を使用して、新しいカスタム役割を作成します。<br>``<br>{ &quot;Name&quot;: &quot;Custom Role&quot;, &quot;Id&quot;: null, &quot;IsCustom&quot;: true, &quot;Descripti<br>on&quot;: &quot;Custom Role description&quot;, &quot;Actions&quot;: [ &quot;Microsoft.Compute/*<br>/read&quot;, &quot;Microsoft.Compute/snapshots/write&quot;, &quot;Microsoft.Compute/s<br>napshots/read&quot; ], &quot;NotActions&quot;: [ &quot;Microsoft.Compute/snapshots/de<br>lete&quot; ], &quot;AssignableScopes&quot;: [ &quot;/subscriptions/00000000-0000-0000<br>-0000-000000000000&quot;, &quot;/subscriptions/11111111-1111-1111-1111-1111<br>11111111&quot; ] }<br>カスタム ロールが割り当てられているユーザーは、どの 2 つのアクシ<br>ョンを実行できますか? 正しい解答はそれぞれ完全な解決策を示します。</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> スナップショットを作成して削除する。</li><li><span class='opt-label'>B.</span> スナップショットを作成して読み取る。</li><li><span class='opt-label'>C.</span> 仮想マシンを作成する。</li><li><span class='opt-label'>D.</span> 仮想マシンのすべての設定を読み取る。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. スナップショットを作成して読み取る。 ／ D. 仮想マシンのすべての設定を読み取る。<div class='note'><strong>解説：</strong><br>ロールは、すべてのコンピューティング リソースの読み取り、Microsof<br>tサポート ロールの呼び出し、スナップショットの作成と読み取りを許<br>可できます。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #93</div>
+          <div class="q">93. 複数のストレージ アカウントを含むAzure サブスクリプションがある。<br>ユーザーに次のタスクの実施能力を提供する必要があります。<br>ストレージ アカウント内のコンテナーを管理する。<br>ストレージ アカウントのアクセス キーを表示する。<br>解答では、最小限の特権の原則を使用する必要があります。<br>どのロールをユーザーに割り当てる必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 所有者</li><li><span class='opt-label'>B.</span> リーダー</li><li><span class='opt-label'>C.</span> ストレージアカウント寄稿者</li><li><span class='opt-label'>D.</span> ストレージ ブロブ データ コントリビューター</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>C. ストレージアカウント寄稿者<div class='note'><strong>解説：</strong><br>ストレージ アカウント共同作成者を使用すると、ストレージ アカウン<br>トを管理できます。 アカウント キーへのアクセスが提供されるので、<br>これを使用して、共有キー認証を使用してデータにアクセスすることが<br>できます。 ストレージ BLOB データ コントリビューターは、Azure Sto<br>rage コンテナーおよび BLOB に対する読み取り、書き込み、削除のアク<br>セス許可を付与します。 閲覧者はすべてのリソースを表示できますが、<br>変更を加えることはできません。 所有者は、AZURE RBAC でロールを割<br>り当てる機能を含め、すべてのリソースを管理するためのフル アクセス<br>権を付与します。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #94</div>
+          <div class="q">94. Azure サブスクリプションがある。<br>Policy1 という名前のAzure Policy定義を作成する予定です。<br>Azure Policy 内に修復情報を含める必要があります。<br>Policy1 の修復情報を追加する必要がある定義セクションはどれですか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> メタデータ</li><li><span class='opt-label'>B.</span> モード</li><li><span class='opt-label'>C.</span> パラメーター</li><li><span class='opt-label'>D.</span> ポリシールール</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. メタデータ<div class='note'><strong>解説：</strong><br>カスタム推奨事項を指定するには、プロパティのメタデータ セクション<br>の RemediationDescription フィールドを使用する必要があります。 残<br>りのオプションはAzureポリシーですが、特定のカスタム修復情報は許可<br>されません。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #95</div>
+          <div class="q">95. 会社には、Azure サブスクリプションにデプロイされた一連のリソースがあり<br>ます。 リソースは、Azure Resource Manager (ARM) テンプレートを使用して<br>app-grp1 という名前のリソース グループにデプロイされます。<br>app-grp1 内のリソースが作成された日付と時刻を確認する必要があります。<br>Azure ポータルで app-grp1 を確認する必要があるブレードはどれですか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> デプロイメント</li><li><span class='opt-label'>B.</span> 診断設定</li><li><span class='opt-label'>C.</span> デプロイメントスタック</li><li><span class='opt-label'>D.</span> Policy</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. デプロイメント<div class='note'><strong>解説：</strong><br>[診断設定] ブレードに移動すると、エラーを診断したり、警告を確認したり<br>できます。 [メトリック] ブレードに移動すると、メトリック情報 (CPU、リ<br>ソース) がユーザーに提供されます。 リソース グループ (app-grp1) の [デ<br>プロイ] ブレードには、名前、状態、最終更新日、期間など、デプロイに関連<br>するすべての詳細が表示されます。 [ポリシー] ブレードに移動すると、リ<br>ソース グループに適用されているポリシーに関連する情報のみが表示されま<br>す。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #96</div>
+          <div class="q">96. 次の要件を満たすAzure Storage アカウントを作成する必要があります。<br>・少なくとも 2 つの可用性ゾーンにデータを格納する高可用性を提供する<br>・どの種類のストレージ冗長性を使用する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> ジオ冗長ストレージ (GRS)</li><li><span class='opt-label'>B.</span> ローカル冗長ストレージ (LRS)</li><li><span class='opt-label'>C.</span> 読み取りアクセス 地理的冗長ストレージ (RA-GRS)</li><li><span class='opt-label'>D.</span> ゾーン冗長ストレージ (ZRS)</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>D. ゾーン冗長ストレージ (ZRS)<div class='note'><strong>解説：</strong><br>ゾーン冗長ストレージ (ZRS) は、プライマリ リージョンの 3 つのAzure可用<br>性ゾーン間でストレージ アカウントを同期的にレプリケートします。 高可用<br>性を確保するため、Microsoftはプライマリ リージョンで ZRS を使用し、セ<br>カンダリ リージョンにもレプリケートすることをお勧めします。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #97</div>
+          <div class="q">97. Azure Storage アカウントを作成します。<br>BLOB に 30 日間アクセスされていない場合は、BLOB をクール ストレージに<br>移動するためのライフサイクル管理ルールを作成する必要があります。<br>最初に何をする必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> アクセス追跡を有効にします。</li><li><span class='opt-label'>B.</span> BLOB のバージョン管理を有効にします。</li><li><span class='opt-label'>C.</span> BLOB インベントリを更新します。</li><li><span class='opt-label'>D.</span> ストレージ アカウント キーをローテーションします。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. アクセス追跡を有効にします。<div class='note'><strong>解説：</strong><br>ライフサイクル管理ルールを使用して、BLOB を自動的に移動または削除でき<br>ます。 このルールは、BLOB が最後に変更された時刻、または BLOB が最後に<br>アクセス (読み取りまたは書き込み) された時刻に基づくことができます。<br>アクセス時刻に基づいてアクションを実行するには、アクセス追跡を有効にす<br>る必要があります。 これにより、追加のストレージ コストが発生する可能性<br>があります。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #98</div>
+          <div class="q">98. ストレージ アカウントを含むAzure サブスクリプションがある。<br>アクセス頻度の低いデータを格納するためのストレージ ソリューションを推<br>奨する必要があります。 このソリューションでは、次の要件を満たす必要が<br>あります。<br>データは少なくとも 90 日間保存する必要があります。<br>データは数秒以内に使用できる必要があります。<br>ストレージ コストを最小限に抑える必要があります。<br>どのレベルをお勧めする必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 寒い</li><li><span class='opt-label'>B.</span> かっこいい</li><li><span class='opt-label'>C.</span> 熱い</li><li><span class='opt-label'>D.</span> Premium</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. 寒い<div class='note'><strong>解説：</strong><br>適切なソリューションはコールド 層です。これは、アクセス頻度の低いデー<br>タ用に設計されたAzureのオンライン ストレージ層であり、数秒以内に使用で<br>きる必要があるためです。 コールド 層には、シナリオに直接合わせて 90 日<br>間の推奨最小保有期間があり、ホット層またはクール層よりも低いストレージ<br>コストを提供しながら、即時アクセスをサポートします。 クール層は保持期<br>間が 30 日間のみで、長期ストレージの場合は Cold よりもコストが高く、ホ<br>ット 層は頻繁にアクセスされるデータに対して高いストレージ価格で最適化<br>され、Premium レベルはコスト効率ではなく、高パフォーマンスのワークロー<br>ドを対象としています。 そのため、コスト削減、オンラインの可用性、90 日<br>間のストレージ要件に最適です。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #99</div>
+          <div class="q">99. Windows Serverを実行する Server1 という名前のAzure仮想マシンがあります。<br>ファイルとフォルダーをバックアップするようにAzure Backupを構成する必要があります。<br>Server1 に何をインストールする必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> Microsoft Azure Backup Server (MABS)</li><li><span class='opt-label'>B.</span> Microsoft Azure Site Recovery プロバイダー</li><li><span class='opt-label'>C.</span> Azure接続マシンのエージェント</li><li><span class='opt-label'>D.</span> Microsoft Azure Recovery Services (MARS) エージェント</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>D. Microsoft Azure Recovery Services (MARS) エージェント<div class='note'><strong>解説：</strong><br>Microsoft Azure Recovery Service (MARS) エージェントをサーバーにインス<br>トールする必要があります。 MARS エージェントは、任意のサーバーのバック<br>アップおよび回復サービスを実行するために必須です。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #100</div>
+          <div class="q">100. Azureサイトの回復を使用して保護されている VM1 という名前のAzure仮想マシンがある。<br>VM1 をプライマリ リージョンからセカンダリ リージョンにフェールオーバーします。<br>VM1 がプライマリ リージョンにレプリケートされるように、フェールオーバー後に<br>VM1 を再保護する必要があります。<br>再保護前の VM1 の状態は何ですか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> フェールオーバーをコミットしています</li><li><span class='opt-label'>B.</span> フェイルオーバーが確定しました</li><li><span class='opt-label'>C.</span> フェールオーバーが確認されました</li><li><span class='opt-label'>D.</span> フェールオーバーを開始しています</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. フェイルオーバーが確定しました<div class='note'><strong>解説：</strong><br>開始する前に、仮想マシンの状態が [フェールオーバーがコミットされまし<br>た] であることを確認する必要があります。 これにより、プライマリ リージ<br>ョンへのレプリケーションが保証されます。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">複数選択</span> #101</div>
+          <div class="q">101. ASP.NET アプリケーションを含むAzure サブスクリプションがある。 アプリ<br>ケーションは、Windows Serverを実行する 4 つのAzure仮想マシンでホストされます。<br>仮想マシンに要求を負荷分散する LB1 という名前のロード バランサーがあります。<br>サイトのユーザーがアプリケーションに対して行われたすべての要求で同じ<br>Web サーバーに接続されるようにする必要があります。<br>実行する必要がある 2 つのアクションはどれですか? 各正しい回答が、解答の一部を成します。</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> インバウンド NAT 規則を構成します。</li><li><span class='opt-label'>B.</span> セッション永続化を [クライアント IP] に設定します。</li><li><span class='opt-label'>C.</span> セッション永続化を [なし] に設定します。</li><li><span class='opt-label'>D.</span> セッション永続化を [プロトコル] に設定します。</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. セッション永続化を [クライアント IP] に設定します。 ／ D. セッション永続化を [プロトコル] に設定します。<div class='note'><strong>解説：</strong><br>セッションの永続化を [クライアント IP とプロトコル] に設定することで、<br>サイト ユーザーがアプリケーションに対するすべての要求で同じ Web サー<br>バーに接続するようにします。 セッションの永続化を [なし] に設定すると、<br>スティッキー セッションが無効になり、インバウンド NAT 規則を使用して<br>ロード バランサー フロントエンドからバックエンド プールにトラフィック<br>が転送されます。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #102</div>
+          <div class="q">102. あなたは Microsoft Entra テナントを持っています。<br>User1 という名前の新しいユーザーを作成します。<br>User1 にMicrosoft 365 E5 ライセンスを割り当てる必要があります。<br>ライセンスを割り当てる前に、User1 に対してどのユーザー属性を構成する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> 名</li><li><span class='opt-label'>B.</span> 姓</li><li><span class='opt-label'>C.</span> その他のメール アドレス</li><li><span class='opt-label'>D.</span> 利用場所</li><li><span class='opt-label'>E.</span> ユーザーの種類</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>D. 利用場所<div class='note'><strong>解説：</strong><br>すべてのMicrosoft 365サービスがすべての場所で利用できるわけではありま<br>せん。 ライセンスをユーザーに割り当てる前に、お客様は [利用場所] を指<br>定しておく必要があります。 ライセンスの割り当ての場合、名、姓、その他<br>のメール アドレス、ユーザーの種類の属性は必須ではありません。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #103</div>
+          <div class="q">103. Azure サブスクリプションがある。<br>次のコマンドを実行します。<br>・Get-AzRoleDefinition | Format-Table -Property Name, Id<br>コマンド出力には、以下を含むデータが含まれています。<br>CustomRole1   111-222-333-444-555<br>Owner         8e3af657-a8ff-443c-a75c-2fe8c4bcb635<br>Contributor   b24988ac-6180-42a0-ab88-20f7382dd24c<br>Reader        acdd72a7-3385-48ef-bd42-f606fba81ae7<br>リソース グループ レベルでリソースへのアクセスを管理するスクリプトがあ<br>ります。 割り当てプロセスは、次の PowerShell スクリプトを夜間に実行す<br>ることで自動化されています。<br>$rg = &quot;RG1&quot;<br>$RoleName = &quot;111-222-333-444-555&quot;<br>$Role = Get-AzRoleDefinition -Name $RoleName<br>New-AzRoleAssignment -SignInName user1@contoso.com<br>-RoleDefinitionName $Role.Name `<br>-ResourceGroupName $rg<br>User1 は RG1 リソース グループにアクセスできません。 User1 に対してス<br>クリプトが完了していないことがわかりました。<br>スクリプトを変更し、失敗しないようにする必要があります。<br>スクリプトの何を変更する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> $Role = Add-AzRoleDefinition -Name $RoleName</li><li><span class='opt-label'>B.</span> $Role = Get-AzRoleAssignment -Name $RoleName</li><li><span class='opt-label'>C.</span> $Role = Set-AzRoleAssignment -Name $RoleName</li><li><span class='opt-label'>D.</span> $RoleName = &quot;CustomRole1&quot;</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>D. $RoleName = &quot;CustomRole1&quot;<div class='note'><strong>解説：</strong><br>スクリプトを記述どおりに機能させるには、$RoleName 変数では、ID ではな<br>く名前を参照する必要があります。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #104</div>
+          <div class="q">104. Azure仮想マシンのデプロイに使用される Template1 という名前の<br>Azure Resource Manager (ARM) テンプレートがあります。<br>Template1 には、次のテキストが含まれています。<br>リソース: [<br>{<br>&quot;type&quot;: &quot;Microsoft。Compute/virtualMachines&quot;,<br>&quot;apiVersion&quot;: &quot;2025-04-01&quot;,<br>&quot;name&quot;: &quot;[parameters(&#x27;vmName&#x27;)]&quot;,<br>&quot;location&quot;: &quot;[resourceGroup().location]&quot;,<br>&quot;プロパティ&quot;: {<br>}<br>}<br>]<br>Template1 を使用して、2 つのAzure仮想マシンをデプロイする必要があります。<br>Template1 に何を追加する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> コピー要素</li><li><span class='opt-label'>B.</span> API のバージョン</li><li><span class='opt-label'>C.</span> Azure サブスクリプション ID</li><li><span class='opt-label'>D.</span> リソース グループの場所</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>A. コピー要素<div class='note'><strong>解説：</strong><br>ARM テンプレートでは copy プロパティを使用して 1 つのデプロイで 2 つの<br>仮想マシンなどのリソースの複数のインスタンスをデプロイするため、正しい<br>解決策はコピー要素を追加することです。 API バージョンはテンプレートで<br>既に指定されており、デプロイされるリソースの数は制御されません。 デプ<br>ロイのスコープはサブスクリプションであり、リソース グループの場所は既<br>に &quot;[resourceGroup().location]&quot; を通じて提供されているため、ARM テンプ<br>レートではサブスクリプション ID がハードコーディングされることはありま<br>せん。 そのため、テンプレートで 1 つのリソース定義から 2 つの仮想マシ<br>ンを作成できるのは、コピー要素だけです。</div></div>
+          </div>
+        </article>
+        <article class="card" data-yellow="0">
+          <div class="meta"><span class="badge">4択</span> #105</div>
+          <div class="q">105. App1 という名前の App Service Web アプリを含むAzure サブスクリプションがある。<br>webapp1.contoso.com というカスタム ドメイン名を使用して App1 を構成します。<br>App1 の DNS レコードを作成する必要があります。 この解決策では、IP アド<br>レスが変更された場合でも App1 にアクセスできるようにする必要があります。<br>どの種類の DNS レコードを作成する必要がありますか?</div>
+          <ul class='choices'><li><span class='opt-label'>A.</span> A</li><li><span class='opt-label'>B.</span> CNAME</li><li><span class='opt-label'>C.</span> サービス指向アーキテクチャ (SOA)</li><li><span class='opt-label'>D.</span> SRV</li><li><span class='opt-label'>E.</span> TXT</li></ul>
+          <div class="ans-wrap">
+            <button type="button" class="toggle-btn" onclick="toggleOne(this)">解答を表示</button>
+            <div class="ans hidden"><strong>正解：</strong>B. CNAME<div class='note'><strong>解説：</strong><br>Web アプリの場合は、A (アドレス) レコードまたは CNAME (正規名) レコー<br>ドのいずれかを作成します。 A レコードは、ドメイン名を IP アドレスにマ<br>ップします。 CNAME レコードでは、ドメイン名を別のドメイン名にマップし<br>ます。 DNS では、2 番目の名前を使用してアドレスを検索します。 ユーザー<br>のブラウザーには、最初のドメイン名がまだ表示されます。 IP アドレスが変<br>更された場合、CNAME エントリはまだ有効ですが、A レコードを更新する必要<br>があります。</div></div>
+          </div>
+        </article>
+    </section>
+  </main>
+  <script>
+    let yellowOnly = false;
+    function toggleOne(btn) {
+      const ans = btn.nextElementSibling;
+      const isHidden = ans.classList.toggle("hidden");
+      btn.textContent = isHidden ? "解答を表示" : "解答を隠す";
+    }
+    function setAllAnswers(hide) {
+      document.querySelectorAll(".ans").forEach(el => el.classList.toggle("hidden", hide));
+      document.querySelectorAll(".toggle-btn").forEach(btn => {
+        btn.textContent = hide ? "解答を表示" : "解答を隠す";
+      });
+    }
+    function toggleYellowOnly() {
+      yellowOnly = !yellowOnly;
+      document.getElementById("yellowBtn").classList.toggle("active", yellowOnly);
+      document.querySelectorAll(".card").forEach(card => {
+        const isY = card.dataset.yellow === "1";
+        card.classList.toggle("hidden", yellowOnly && !isY);
+      });
+    }
+  </script>
+</body>
+</html>
